@@ -34,6 +34,7 @@
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
     background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    word-break:keep-all;overflow-wrap:break-word;
     padding-bottom:calc(68px + env(safe-area-inset-bottom));
   }
   h1,h2,h3,h4,p{margin:0}
@@ -82,6 +83,7 @@
     border:1px solid rgba(200,164,92,.42);border-radius:999px;padding:5px 12px;margin-bottom:14px;
   }
   .eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:22px}
   .hero h1{font-size:29px;line-height:1.28;font-weight:800;letter-spacing:-.4px}
   .hero h1 em{font-style:normal;color:var(--gold-soft)}
   .hero .lead{margin-top:10px;color:#BBC7D8;font-size:14px;line-height:1.6;max-width:38em}
@@ -103,6 +105,26 @@
   .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231A08}
   .result-line{margin-top:14px;font-size:12.5px;color:#9FAEC4}
   .result-line b{color:#fff;font-weight:700}
+
+  /* hero side card (desktop) */
+  .hero-side{display:none}
+  @media (min-width:900px){
+    .hero-grid{grid-template-columns:minmax(0,1fr) 316px;align-items:end;gap:34px}
+    .hero-side{display:block}
+    .hs-card{
+      background:rgba(255,255,255,.06);border:1px solid rgba(200,164,92,.34);
+      border-radius:16px;padding:18px;backdrop-filter:blur(6px);
+    }
+    .hs-label{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold-soft)}
+    .hs-phone{display:block;margin-top:8px;font-size:23px;font-weight:800;color:#fff;letter-spacing:-.3px}
+    .hs-hours{margin-top:4px;font-size:11.5px;color:#A9B7CC}
+    .hs-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+    .hs-btns a{height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800}
+    .hs-btns a svg{width:15px;height:15px}
+    .hs-call{background:var(--gold);color:#2A1E06}
+    .hs-kakao{background:rgba(254,229,0,.92);color:#3C1E1E}
+    .hs-note{margin-top:12px;font-size:11px;line-height:1.6;color:#93A3BA}
+  }
 
   /* ---------- section ---------- */
   .section{padding:24px 0 8px}
@@ -281,13 +303,15 @@
 
 <section class="hero">
   <div class="wrap">
+   <div class="hero-grid">
+    <div class="hero-main">
     <span class="eyebrow">강남 논현동 · 역삼동 통임대</span>
     <h1>강남 업무용 빌딩<br><em>통임대 매물</em> 한눈에</h1>
     <p class="lead">현장에서 확인한 조건 그대로 정리했습니다. 보증금·월세·면적·주차까지 비교하고 바로 상담하세요.</p>
 
     <div class="search">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" placeholder="매물번호·지역·건물명으로 검색 (예: SH-0001, 논현동)" aria-label="매물 검색">
+      <input id="q" type="search" inputmode="search" placeholder="매물번호·지역·건물명 검색" aria-label="매물 검색">
     </div>
     <div class="chips" role="group" aria-label="지역 필터">
       <button class="chip" data-filter="all" aria-pressed="true">전체</button>
@@ -296,6 +320,24 @@
       <button class="chip" data-filter="샘플" aria-pressed="false">샘플 매물</button>
     </div>
     <p class="result-line"><b id="count">3</b>건의 매물 · 매물번호를 누르면 상세 조건이 열립니다</p>
+    </div>
+
+    <aside class="hero-side">
+      <div class="hs-card">
+        <span class="hs-label">바로 상담</span>
+        <a class="hs-phone" href="tel:01031513821">010-3151-3821</a>
+        <p class="hs-hours">월~토 10:00–19:00 / 일요일 휴무</p>
+        <div class="hs-btns">
+          <a class="hs-call" href="tel:01031513821">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.5v3a2.2 2.2 0 0 1-2.4 2.2C11.3 19.1 4.9 12.7 4.4 5.9A2.2 2.2 0 0 1 6.6 3.5z"/></svg>
+            전화
+          </a>
+          <a class="hs-kakao" href="https://open.kakao.com/o/sEqbsjZi" target="_blank" rel="noopener">카톡 상담</a>
+        </div>
+        <p class="hs-note">원하는 조건(지역·평수·예산)을 알려주시면 맞는 매물을 추려 드립니다.</p>
+      </div>
+    </aside>
+   </div>
   </div>
 </section>
 
@@ -341,7 +383,7 @@
       <!-- ===== 샘플 A ===== -->
       <article class="card" data-key="샘플a 샘플 a 역삼동 역삼 699-13 69913 단독사옥 통임대 선릉역 강남">
         <div class="card-media">
-          <img src="assets/sample-a.svg" alt="역삼동 699-13 단독 사옥 이미지 준비 중" width="1200" height="800">
+          <img src="assets/sample-a.svg" alt="역삼동 699-13 단독 사옥 이미지 준비 중" width="1200" height="900">
           <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">샘플 A</span></div>
         </div>
         <div class="card-body">
@@ -371,7 +413,7 @@
       <!-- ===== 샘플 B ===== -->
       <article class="card" data-key="샘플b 샘플 b 역삼동 역삼 704-1 7041 단독사옥 통임대 강남">
         <div class="card-media">
-          <img src="assets/sample-b.svg" alt="역삼동 704-1 단독 사옥 이미지 준비 중" width="1200" height="800">
+          <img src="assets/sample-b.svg" alt="역삼동 704-1 단독 사옥 이미지 준비 중" width="1200" height="900">
           <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">샘플 B</span></div>
         </div>
         <div class="card-body">
