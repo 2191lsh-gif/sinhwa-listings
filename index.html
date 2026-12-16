@@ -247,6 +247,11 @@
   .m-prices span{display:block;font-size:11px;font-weight:800;color:var(--muted)}
   .m-prices strong{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.3px}
   .m-prices small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+  @media (max-width:430px){
+    .m-prices div{padding:11px 7px}
+    .m-prices strong{font-size:12.5px;letter-spacing:-.4px}
+    .m-prices span{font-size:10.5px}
+  }
 
   .spec{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
   .spec-row{display:grid;grid-template-columns:96px 1fr;border-bottom:1px solid var(--line-soft);font-size:13.5px}
