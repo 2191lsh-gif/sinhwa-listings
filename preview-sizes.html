@@ -2,6 +2,11 @@
 <html lang="ko"><head><meta charset="utf-8"><title>preview sizes</title>
 <style>body{margin:0;background:#DDD;font:12px sans-serif}iframe{display:block;border:0;background:#fff}</style>
 </head><body>
-<iframe id="m" src="index.html" width="390" height="844" title="mobile"></iframe>
-<iframe id="d" src="index.html" width="1280" height="800" title="desktop"></iframe>
+<iframe id="m" width="390" height="844" title="mobile"></iframe>
+<iframe id="d" width="1280" height="800" title="desktop"></iframe>
+<script>
+var t = Date.now();
+document.getElementById('m').src = 'index.html?t=' + t;
+document.getElementById('d').src = 'index.html?t=' + t;
+</script>
 </body></html>
