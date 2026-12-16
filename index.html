@@ -103,6 +103,46 @@
     color:#C9D4E4;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);
   }
   .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231A08}
+  .chip-cap{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#8FA0B8;padding-right:2px}
+
+  /* type tabs (1차 필터) */
+  .typebar{
+    display:flex;gap:4px;margin-top:18px;padding:4px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+    border-radius:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .typebar::-webkit-scrollbar{display:none}
+  .typebar button{
+    flex:1 0 auto;height:38px;padding:0 13px;border-radius:10px;
+    font-size:13.5px;font-weight:800;color:#C9D4E4;white-space:nowrap;letter-spacing:-.2px;
+    transition:background .18s ease,color .18s ease;
+  }
+  .typebar button:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .typebar button[aria-pressed="true"]{background:var(--gold);color:#2A1E06;box-shadow:0 4px 12px rgba(200,164,92,.26)}
+  .typebar button[aria-pressed="true"]:hover{background:var(--gold)}
+  @media (max-width:430px){
+    .typebar button{padding:0 10px;font-size:12.5px}
+  }
+
+  /* share row */
+  .share{
+    display:flex;align-items:center;gap:8px;margin-top:12px;
+    padding:6px 7px 6px 11px;border-radius:10px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  }
+  .share .sh-label{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#8FA0B8;white-space:nowrap}
+  .share .sh-url{
+    flex:1;min-width:0;font-size:11.5px;color:#C9D4E4;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .share button{
+    flex:none;height:28px;padding:0 10px;border-radius:8px;white-space:nowrap;
+    font-size:11.5px;font-weight:800;color:var(--gold-soft);
+    border:1px solid rgba(200,164,92,.45);background:rgba(200,164,92,.10);
+  }
+  .share button.done{background:var(--gold);border-color:var(--gold);color:#2A1E06}
+
   .result-line{margin-top:14px;font-size:12.5px;color:#9FAEC4}
   .result-line b{color:#fff;font-weight:700}
 
@@ -183,6 +223,9 @@
     padding:34px 20px;text-align:center;color:var(--muted);font-size:14px;
   }
   .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+  .empty .empty-sub{margin-top:4px;font-size:13px;line-height:1.65;max-width:28em;margin-left:auto;margin-right:auto}
+  .empty .empty-act{margin-top:16px;height:44px;display:inline-flex}
+  .empty .empty-tip{margin-top:10px;font-size:11.5px;color:#94A2B5}
 
   /* ---------- notice strip ---------- */
   .strip{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
@@ -310,21 +353,35 @@
   <div class="wrap">
    <div class="hero-grid">
     <div class="hero-main">
-    <span class="eyebrow">강남 논현동 · 역삼동 통임대</span>
-    <h1>강남 업무용 빌딩<br><em>통임대 매물</em> 한눈에</h1>
-    <p class="lead">현장에서 확인한 조건 그대로 정리했습니다. 보증금·월세·면적·주차까지 비교하고 바로 상담하세요.</p>
+    <span class="eyebrow" id="heroEyebrow">강남 논현동 · 역삼동 통임대</span>
+    <h1 id="heroTitle">강남 업무용 빌딩<br><em>통임대 매물</em> 한눈에</h1>
+    <p class="lead" id="heroLead">현장에서 확인한 조건 그대로 정리했습니다. 보증금·월세·면적·주차까지 비교하고 바로 상담하세요.</p>
+
+    <div class="typebar" role="group" aria-label="매물 유형">
+      <button type="button" data-type="all" aria-pressed="true">전체</button>
+      <button type="button" data-type="office" aria-pressed="false">사무실</button>
+      <button type="button" data-type="retail" aria-pressed="false">상가</button>
+      <button type="button" data-type="luxury" aria-pressed="false">고급주택</button>
+      <button type="button" data-type="building" aria-pressed="false">꼬마빌딩</button>
+    </div>
 
     <div class="search">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" inputmode="search" placeholder="매물번호·지역·건물명 검색" aria-label="매물 검색">
     </div>
     <div class="chips" role="group" aria-label="지역 필터">
+      <span class="chip-cap">지역</span>
       <button class="chip" data-filter="all" aria-pressed="true">전체</button>
       <button class="chip" data-filter="논현동" aria-pressed="false">논현동</button>
       <button class="chip" data-filter="역삼동" aria-pressed="false">역삼동</button>
       <button class="chip" data-filter="샘플" aria-pressed="false">샘플 매물</button>
     </div>
     <p class="result-line"><b id="count">3</b>건의 매물 · 매물번호를 누르면 상세 조건이 열립니다</p>
+    <div class="share">
+      <span class="sh-label">유형 링크</span>
+      <span class="sh-url" id="shareUrl">sinhwa-listings/</span>
+      <button type="button" id="copyLink" aria-label="현재 유형 링크 복사">링크 복사</button>
+    </div>
     </div>
 
     <aside class="hero-side">
@@ -349,20 +406,20 @@
 <main class="wrap">
   <section class="section" id="listings">
     <div class="sec-head">
-      <h2>등록 매물</h2>
-      <p>2026.12 기준</p>
+      <h2 id="listTitle">등록 매물</h2>
+      <p id="listSub">2026.12 기준</p>
     </div>
 
     <div class="cards" id="cards">
 
       <!-- ===== SH-0001 ===== -->
-      <article class="card" data-key="sh-0001 sh0001 논현동 논현동84 논현 84 송암빌딩 송암 7층 전층 통임대 강남">
+      <article class="card" data-type="office" data-key="sh-0001 sh0001 논현동 논현동84 논현 84 송암빌딩 송암 7층 전층 통임대 강남 사무실">
         <div class="card-media">
           <img src="assets/sh0001-01-openoffice.jpg" alt="송암빌딩 7층 오픈 오피스 전경" width="1400" height="1050">
-          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag">SH-0001</span></div>
+          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag">SH-0001</span><span class="tag line">사무실</span></div>
         </div>
         <div class="card-body">
-          <p class="card-id">SH-0001 · 논현동</p>
+          <p class="card-id">SH-0001 · 논현동 · 사무실</p>
           <h3 class="card-title">논현동 84 송암빌딩<br>7층 전층 통임대</h3>
           <p class="card-loc">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -386,13 +443,13 @@
       </article>
 
       <!-- ===== 샘플 A ===== -->
-      <article class="card" data-key="샘플a 샘플 a 역삼동 역삼 699-13 69913 단독사옥 통임대 선릉역 강남">
+      <article class="card" data-type="building" data-key="샘플a 샘플 a 역삼동 역삼 699-13 69913 단독사옥 통임대 선릉역 강남 꼬마빌딩 사옥">
         <div class="card-media">
           <img src="assets/sample-a.svg?v=2" alt="역삼동 699-13 단독 사옥 이미지 준비 중" width="1200" height="900">
-          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">샘플 A</span></div>
+          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">꼬마빌딩</span></div>
         </div>
         <div class="card-body">
-          <p class="card-id">샘플 A · 역삼동</p>
+          <p class="card-id">샘플 A · 역삼동 · 꼬마빌딩</p>
           <h3 class="card-title">역삼동 699-13<br>단독 사옥 통임대</h3>
           <p class="card-loc">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -416,13 +473,13 @@
       </article>
 
       <!-- ===== 샘플 B ===== -->
-      <article class="card" data-key="샘플b 샘플 b 역삼동 역삼 704-1 7041 단독사옥 통임대 강남">
+      <article class="card" data-type="building" data-key="샘플b 샘플 b 역삼동 역삼 704-1 7041 단독사옥 통임대 강남 꼬마빌딩 사옥">
         <div class="card-media">
           <img src="assets/sample-b.svg?v=2" alt="역삼동 704-1 단독 사옥 이미지 준비 중" width="1200" height="900">
-          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">샘플 B</span></div>
+          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">꼬마빌딩</span></div>
         </div>
         <div class="card-body">
-          <p class="card-id">샘플 B · 역삼동</p>
+          <p class="card-id">샘플 B · 역삼동 · 꼬마빌딩</p>
           <h3 class="card-title">역삼동 704-1<br>단독 사옥 통임대</h3>
           <p class="card-loc">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -446,8 +503,10 @@
       </article>
 
       <div class="empty" id="empty" hidden>
-        <strong>해당 조건의 매물이 없습니다</strong>
-        다른 지역이나 매물번호로 검색해 보시고, 원하시는 조건을 알려주시면 맞춰 찾아 드립니다.
+        <strong id="emptyTitle">해당 조건의 매물이 없습니다</strong>
+        <p class="empty-sub" id="emptyDesc">다른 지역이나 매물번호로 검색해 보시고, 원하시는 조건을 알려주시면 맞춰 찾아 드립니다.</p>
+        <a class="btn gold empty-act" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담 신청</a>
+        <p class="empty-tip">전화 010-3151-3821 · 카톡 tkdgh3821</p>
       </div>
     </div>
 
@@ -704,26 +763,134 @@
 (function(){
   var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
   var empty = document.getElementById('empty');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptyDesc = document.getElementById('emptyDesc');
   var countEl = document.getElementById('count');
   var input = document.getElementById('q');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var typeBtns = Array.prototype.slice.call(document.querySelectorAll('.typebar button'));
+  var eyebrow = document.getElementById('heroEyebrow');
+  var heroTitle = document.getElementById('heroTitle');
+  var heroLead = document.getElementById('heroLead');
+  var listTitle = document.getElementById('listTitle');
+  var shareUrl = document.getElementById('shareUrl');
+  var copyBtn = document.getElementById('copyLink');
+
+  var INFO = {
+    all:{
+      label:'전체', docTitle:'신화공인중개사사무소 · 강남 통임대 매물 | 빌딩각',
+      eyebrow:'강남 논현동 · 역삼동 통임대',
+      title:'강남 업무용 빌딩<br><em>통임대 매물</em> 한눈에',
+      lead:'현장에서 확인한 조건 그대로 정리했습니다. 보증금·월세·면적·주차까지 비교하고 바로 상담하세요.'
+    },
+    office:{
+      label:'사무실', docTitle:'신화공인중개사사무소 · 강남 사무실 임대 매물 | 빌딩각',
+      eyebrow:'강남 사무실 · 전층 통임대',
+      title:'강남 사무실<br><em>임대 매물</em> 한눈에',
+      lead:'전층 통임대부터 층별 임대까지, 현장에서 확인한 조건 그대로 정리했습니다. 면적·주차까지 비교하고 바로 상담하세요.'
+    },
+    retail:{
+      label:'상가', docTitle:'신화공인중개사사무소 · 강남 상가 임대 매물 | 빌딩각',
+      eyebrow:'강남 상가 · 점포 임대',
+      title:'강남 상가<br><em>임대 매물</em> 한눈에',
+      lead:'1층 점포부터 코너 상가까지, 위치·면적·권리금 조건을 한눈에 비교하고 바로 상담하세요.'
+    },
+    luxury:{
+      label:'고급주택', docTitle:'신화공인중개사사무소 · 강남 고급주택 매물 | 빌딩각',
+      eyebrow:'강남 고급주택 · 고급빌라',
+      title:'강남 고급주택<br><em>매물</em> 한눈에',
+      lead:'보안·주차·전용면적까지 확인한 강남 고급주택 매물을 정리해 드립니다.'
+    },
+    building:{
+      label:'꼬마빌딩', docTitle:'신화공인중개사사무소 · 강남 꼬마빌딩 매물 | 빌딩각',
+      eyebrow:'강남 꼬마빌딩 · 단독 사옥',
+      title:'강남 꼬마빌딩<br><em>통임대·매매</em> 한눈에',
+      lead:'단독 사옥 통임대와 꼬마빌딩 매물을 조건·수익률 중심으로 비교하세요.'
+    }
+  };
+
+  /* 유형 링크 별칭: 영문·한글 모두 인식 */
+  var ALIAS = {
+    office:'office', '사무실':'office',
+    retail:'retail', '상가':'retail', store:'retail',
+    luxury:'luxury', '고급주택':'luxury', house:'luxury',
+    building:'building', '꼬마빌딩':'building', smallbuilding:'building',
+    all:'all', '전체':'all'
+  };
+
   var filter = 'all';
+  var type = 'all';
 
   function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
+
+  function typeFromURL(){
+    try{
+      var raw = new URLSearchParams(location.search).get('type');
+      var k = norm(raw);
+      if(k && ALIAS[k]) return ALIAS[k];
+    }catch(e){}
+    return 'all';
+  }
+
+  function typesOf(card){ return (card.getAttribute('data-type')||'').split(/\s+/); }
 
   function apply(){
     var q = norm(input.value);
     var shown = 0;
+    var hasType = false;
     cards.forEach(function(card){
       var key = norm(card.getAttribute('data-key') + ' ' + card.textContent);
+      var okType = type === 'all' || typesOf(card).indexOf(type) !== -1;
+      if(okType) hasType = true;
       var okQ = !q || key.indexOf(q) !== -1;
       var okF = filter === 'all' || key.indexOf(norm(filter)) !== -1;
-      var show = okQ && okF;
+      var show = okType && okQ && okF;
       card.hidden = !show;
       if(show) shown++;
     });
-    empty.hidden = shown !== 0;
     countEl.textContent = shown;
+    empty.hidden = shown !== 0;
+    if(shown === 0){
+      if(!hasType){
+        emptyTitle.textContent = '현재 등록된 ' + INFO[type].label + ' 매물이 준비 중입니다';
+        emptyDesc.textContent = '원하시는 조건(지역·평수·예산)을 남겨 주시면 비공개 매물까지 포함해 바로 찾아 드립니다.';
+      } else {
+        emptyTitle.textContent = '해당 조건의 매물이 없습니다';
+        emptyDesc.textContent = '다른 지역이나 매물번호로 검색해 보시고, 원하시는 조건을 알려주시면 맞춰 찾아 드립니다.';
+      }
+    }
+  }
+
+  function baseURL(){
+    var path = location.pathname.replace(/index\.html$/,'');
+    var base = location.origin + path;
+    if(base.charAt(base.length - 1) !== '/') base += '/';
+    return base;
+  }
+  function fullURL(t){ return t === 'all' ? baseURL() : baseURL() + '?type=' + t; }
+  function shortURL(t){
+    var path = location.pathname.replace(/index\.html$/,'').replace(/^\//,'');
+    return t === 'all' ? path : path + '?type=' + t;
+  }
+
+  function setType(t, updateUrl){
+    type = INFO[t] ? t : 'all';
+    var info = INFO[type];
+    eyebrow.textContent = info.eyebrow;
+    heroTitle.innerHTML = info.title;
+    heroLead.textContent = info.lead;
+    document.title = info.docTitle;
+    listTitle.textContent = type === 'all' ? '등록 매물' : info.label + ' 매물';
+    typeBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === type));
+    });
+    shareUrl.textContent = shortURL(type);
+    copyBtn.classList.remove('done');
+    copyBtn.textContent = '링크 복사';
+    if(updateUrl && history.replaceState){
+      history.replaceState(null, '', fullURL(type) + location.hash);
+    }
+    apply();
   }
 
   input.addEventListener('input', apply);
@@ -733,6 +900,41 @@
       chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
       apply();
     });
+  });
+  typeBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setType(btn.getAttribute('data-type'), true);
+    });
+  });
+
+  copyBtn.addEventListener('click', function(){
+    var url = fullURL(type);
+    function done(){
+      copyBtn.textContent = '복사됨';
+      copyBtn.classList.add('done');
+      clearTimeout(copyBtn._timer);
+      copyBtn._timer = setTimeout(function(){
+        copyBtn.textContent = '링크 복사';
+        copyBtn.classList.remove('done');
+      }, 1800);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else {
+      fallback();
+    }
   });
 
   document.addEventListener('click', function(e){
@@ -760,6 +962,9 @@
       if(e.target === d) d.close();
     });
   });
+
+  /* 유형 전용 링크(?type=office 등)로 들어오면 해당 탭 자동 선택 */
+  setType(typeFromURL(), false);
 })();
 </script>
 </body>
