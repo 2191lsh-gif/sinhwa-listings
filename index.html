@@ -104,6 +104,12 @@
   }
   .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231A08}
   .chip-cap{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#8FA0B8;padding-right:2px}
+  /* 지역 칩: 좁은 화면에서 3열 그리드로 가지런히 */
+  @media (max-width:430px){
+    .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:center}
+    .chips .chip-cap{grid-column:1/-1;padding-right:0;margin-bottom:1px}
+    .chips .chip{width:100%;height:34px;padding:0 4px;font-size:12.5px;letter-spacing:-.2px}
+  }
 
   /* type tabs (1차 필터) */
   .typebar{
@@ -225,6 +231,7 @@
   .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
   .empty .empty-sub{margin-top:4px;font-size:13px;line-height:1.65;max-width:28em;margin-left:auto;margin-right:auto}
   .empty .empty-act{margin-top:16px;height:44px;display:inline-flex}
+  .empty .empty-jump{margin-top:12px;font-size:12.5px;font-weight:800;color:var(--navy-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(11,22,44,.28)}
   .empty .empty-tip{margin-top:10px;font-size:11.5px;color:#94A2B5}
 
   /* ---------- notice strip ---------- */
@@ -372,9 +379,11 @@
     <div class="chips" role="group" aria-label="지역 필터">
       <span class="chip-cap">지역</span>
       <button class="chip" data-filter="all" aria-pressed="true">전체</button>
-      <button class="chip" data-filter="논현동" aria-pressed="false">논현동</button>
-      <button class="chip" data-filter="역삼동" aria-pressed="false">역삼동</button>
-      <button class="chip" data-filter="샘플" aria-pressed="false">샘플 매물</button>
+      <button class="chip" data-filter="강남" aria-pressed="false">강남</button>
+      <button class="chip" data-filter="서초" aria-pressed="false">서초</button>
+      <button class="chip" data-filter="송파" aria-pressed="false">송파</button>
+      <button class="chip" data-filter="용산" aria-pressed="false">용산</button>
+      <button class="chip" data-filter="성동" aria-pressed="false">성동</button>
     </div>
     <p class="result-line"><b id="count">3</b>건의 매물 · 매물번호를 누르면 상세 조건이 열립니다</p>
     <div class="share">
@@ -413,7 +422,7 @@
     <div class="cards" id="cards">
 
       <!-- ===== SH-0001 ===== -->
-      <article class="card" data-type="office" data-key="sh-0001 sh0001 논현동 논현동84 논현 84 송암빌딩 송암 7층 전층 통임대 강남 사무실">
+      <article class="card" data-type="office" data-region="강남" data-key="sh-0001 sh0001 논현동 논현동84 논현 84 송암빌딩 송암 7층 전층 통임대 강남 사무실">
         <div class="card-media">
           <img src="assets/sh0001-01-openoffice.jpg" alt="송암빌딩 7층 오픈 오피스 전경" width="1400" height="1050">
           <div class="media-tags"><span class="tag gold">통임대</span><span class="tag">SH-0001</span><span class="tag line">사무실</span></div>
@@ -443,7 +452,7 @@
       </article>
 
       <!-- ===== 샘플 A ===== -->
-      <article class="card" data-type="building" data-key="샘플a 샘플 a 역삼동 역삼 699-13 69913 단독사옥 통임대 선릉역 강남 꼬마빌딩 사옥">
+      <article class="card" data-type="building" data-region="강남" data-key="샘플a 샘플 a 역삼동 역삼 699-13 69913 단독사옥 통임대 선릉역 강남 꼬마빌딩 사옥">
         <div class="card-media">
           <img src="assets/sample-a.svg?v=2" alt="역삼동 699-13 단독 사옥 이미지 준비 중" width="1200" height="900">
           <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">꼬마빌딩</span></div>
@@ -473,7 +482,7 @@
       </article>
 
       <!-- ===== 샘플 B ===== -->
-      <article class="card" data-type="building" data-key="샘플b 샘플 b 역삼동 역삼 704-1 7041 단독사옥 통임대 강남 꼬마빌딩 사옥">
+      <article class="card" data-type="building" data-region="강남" data-key="샘플b 샘플 b 역삼동 역삼 704-1 7041 단독사옥 통임대 강남 꼬마빌딩 사옥">
         <div class="card-media">
           <img src="assets/sample-b.svg?v=2" alt="역삼동 704-1 단독 사옥 이미지 준비 중" width="1200" height="900">
           <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">꼬마빌딩</span></div>
@@ -506,6 +515,7 @@
         <strong id="emptyTitle">해당 조건의 매물이 없습니다</strong>
         <p class="empty-sub" id="emptyDesc">다른 지역이나 매물번호로 검색해 보시고, 원하시는 조건을 알려주시면 맞춰 찾아 드립니다.</p>
         <a class="btn gold empty-act" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담 신청</a>
+        <button type="button" class="empty-jump" id="emptyJump" hidden>지금 등록된 강남 매물 보기</button>
         <p class="empty-tip">전화 010-3151-3821 · 카톡 tkdgh3821</p>
       </div>
     </div>
@@ -765,6 +775,7 @@
   var empty = document.getElementById('empty');
   var emptyTitle = document.getElementById('emptyTitle');
   var emptyDesc = document.getElementById('emptyDesc');
+  var emptyJump = document.getElementById('emptyJump');
   var countEl = document.getElementById('count');
   var input = document.getElementById('q');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
@@ -818,6 +829,14 @@
     all:'all', '전체':'all'
   };
 
+  /* 지역 링크 별칭: 영문 주소·한글 구 이름 모두 인식 */
+  var REGION_SLUG = {'강남':'gangnam','서초':'seocho','송파':'songpa','용산':'yongsan','성동':'seongdong'};
+  var SLUG_REGION = {
+    gangnam:'강남', seocho:'서초', songpa:'송파', yongsan:'용산', seongdong:'성동',
+    '강남':'강남','서초':'서초','송파':'송파','용산':'용산','성동':'성동',
+    '강남구':'강남','서초구':'서초','송파구':'송파','용산구':'용산','성동구':'성동'
+  };
+
   var filter = 'all';
   var type = 'all';
 
@@ -832,7 +851,22 @@
     return 'all';
   }
 
+  function regionFromURL(){
+    try{
+      var raw = norm(new URLSearchParams(location.search).get('region'));
+      if(raw && SLUG_REGION[raw]) return SLUG_REGION[raw];
+    }catch(e){}
+    return 'all';
+  }
+
   function typesOf(card){ return (card.getAttribute('data-type')||'').split(/\s+/); }
+  function regionsOf(card){ return (card.getAttribute('data-region')||'').split(/\s+/).filter(Boolean); }
+
+  /* 지역별 등록 매물 수 (비어 있는 지역 안내에 사용) */
+  var regionCount = {};
+  cards.forEach(function(card){
+    regionsOf(card).forEach(function(r){ regionCount[r] = (regionCount[r] || 0) + 1; });
+  });
 
   function apply(){
     var q = norm(input.value);
@@ -843,15 +877,23 @@
       var okType = type === 'all' || typesOf(card).indexOf(type) !== -1;
       if(okType) hasType = true;
       var okQ = !q || key.indexOf(q) !== -1;
-      var okF = filter === 'all' || key.indexOf(norm(filter)) !== -1;
+      var okF = filter === 'all' || regionsOf(card).indexOf(filter) !== -1;
       var show = okType && okQ && okF;
       card.hidden = !show;
       if(show) shown++;
     });
     countEl.textContent = shown;
     empty.hidden = shown !== 0;
+    emptyJump.hidden = true;
     if(shown === 0){
-      if(!hasType){
+      var pending = filter !== 'all' && !regionCount[filter];
+      if(pending){
+        /* 아직 매물이 없는 지역: 빈 화면 대신 준비 중 안내 + 상담 접수 */
+        emptyTitle.textContent = filter + ' 지역 매물이 준비 중입니다';
+        emptyDesc.textContent = '조건(예산·평수·용도)을 남겨 주시면 ' + filter + ' 지역 매물이 나오는 대로 바로 찾아 드립니다.'
+          + (regionCount['강남'] ? ' 지금은 강남 지역 매물 ' + regionCount['강남'] + '건이 등록되어 있습니다.' : '');
+        emptyJump.hidden = false;
+      } else if(!hasType){
         emptyTitle.textContent = '현재 등록된 ' + INFO[type].label + ' 매물이 준비 중입니다';
         emptyDesc.textContent = '원하시는 조건(지역·평수·예산)을 남겨 주시면 비공개 매물까지 포함해 바로 찾아 드립니다.';
       } else {
@@ -867,10 +909,24 @@
     if(base.charAt(base.length - 1) !== '/') base += '/';
     return base;
   }
-  function fullURL(t){ return t === 'all' ? baseURL() : baseURL() + '?type=' + t; }
-  function shortURL(t){
+  /* 유형 + 지역을 함께 담는 링크 (예: ?type=office&region=gangnam) */
+  function queryString(t, r){
+    var qs = [];
+    if(t && t !== 'all') qs.push('type=' + t);
+    if(r && r !== 'all') qs.push('region=' + (REGION_SLUG[r] || encodeURIComponent(r)));
+    return qs.length ? '?' + qs.join('&') : '';
+  }
+  function fullURL(t, r){ return baseURL() + queryString(t, r); }
+  function shortURL(t, r){
     var path = location.pathname.replace(/index\.html$/,'').replace(/^\//,'');
-    return t === 'all' ? path : path + '?type=' + t;
+    return path + queryString(t, r);
+  }
+
+  function syncURL(){
+    shareUrl.textContent = shortURL(type, filter);
+    copyBtn.classList.remove('done');
+    copyBtn.textContent = '링크 복사';
+    if(history.replaceState) history.replaceState(null, '', fullURL(type, filter) + location.hash);
   }
 
   function setType(t, updateUrl){
@@ -884,11 +940,11 @@
     typeBtns.forEach(function(b){
       b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === type));
     });
-    shareUrl.textContent = shortURL(type);
+    shareUrl.textContent = shortURL(type, filter);
     copyBtn.classList.remove('done');
     copyBtn.textContent = '링크 복사';
     if(updateUrl && history.replaceState){
-      history.replaceState(null, '', fullURL(type) + location.hash);
+      history.replaceState(null, '', fullURL(type, filter) + location.hash);
     }
     apply();
   }
@@ -898,8 +954,18 @@
     chip.addEventListener('click', function(){
       filter = chip.getAttribute('data-filter');
       chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
+      syncURL();
       apply();
     });
+  });
+
+  /* 준비 중 지역 안내에서 현재 등록된 강남 매물로 바로 이동 */
+  emptyJump.addEventListener('click', function(){
+    var gangnam = null;
+    chips.forEach(function(c){ if(c.getAttribute('data-filter') === '강남') gangnam = c; });
+    if(gangnam) gangnam.click();
+    var top = document.getElementById('listings').getBoundingClientRect().top + window.pageYOffset - 64;
+    window.scrollTo({top: top < 0 ? 0 : top, behavior: 'smooth'});
   });
   typeBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -908,7 +974,7 @@
   });
 
   copyBtn.addEventListener('click', function(){
-    var url = fullURL(type);
+    var url = fullURL(type, filter);
     function done(){
       copyBtn.textContent = '복사됨';
       copyBtn.classList.add('done');
@@ -963,7 +1029,9 @@
     });
   });
 
-  /* 유형 전용 링크(?type=office 등)로 들어오면 해당 탭 자동 선택 */
+  /* 유형 링크(?type=office)·지역 링크(?region=gangnam)로 들어오면 해당 탭·지역 자동 선택 */
+  filter = regionFromURL();
+  chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === filter)); });
   setType(typeFromURL(), false);
 })();
 </script>
