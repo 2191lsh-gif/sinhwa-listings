@@ -1,1039 +1,172 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>신화공인중개사사무소 · 강남 통임대 매물 | 빌딩각</title>
-<meta name="description" content="강남 논현동·역삼동 업무용 빌딩 통임대 매물. 보증금·월세·면적·주차 조건을 한눈에 보고 바로 상담하세요. 신화공인중개사사무소.">
-<meta name="theme-color" content="#0B162C">
-<meta property="og:type" content="website">
-<meta property="og:title" content="신화공인중개사사무소 · 강남 통임대 매물">
-<meta property="og:description" content="논현동 송암빌딩 7층 전층 통임대 외 강남 업무용 빌딩 매물. 신화공인중개사사무소.">
-<meta property="og:locale" content="ko_KR">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>빌딩각 강남 임대 매물 | 신화공인중개사사무소</title>
+<meta name="description" content="강남·서초·송파·용산·성동 사무실, 고급주택, 꼬마빌딩, 상가 임대 매물. 신화공인중개사사무소 02-3444-5666"><meta name="theme-color" content="#101c2c"><meta property="og:image" content="https://2191lsh-gif.github.io/sinhwa-listings/assets/hero-wide.jpg"><meta property="og:type" content="website"><meta property="og:title" content="빌딩각 강남 임대 매물 | 신화공인중개사사무소"><meta property="og:description" content="사무실·고급주택·꼬마빌딩·상가 임대 조건을 층 그림으로 한눈에 확인하세요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B162C'/%3E%3Cpath d='M20 46V26l12-8 12 8v20' fill='none' stroke='%23C8A45C' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M28 46V36h8v10' fill='none' stroke='%23C8A45C' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#0B162C;
-    --navy-2:#10203D;
-    --navy-3:#16294B;
-    --gold:#C8A45C;
-    --gold-soft:#E3C98F;
-    --ink:#111C2C;
-    --text:#42526A;
-    --muted:#7A8AA0;
-    --line:#E2E7EF;
-    --line-soft:#EDF1F6;
-    --bg:#F4F6FA;
-    --radius:18px;
-    --shadow:0 14px 34px rgba(11,22,44,.10), 0 2px 6px rgba(11,22,44,.05);
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{
-    margin:0;padding:0;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
-    background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-    word-break:keep-all;overflow-wrap:break-word;
-    padding-bottom:calc(68px + env(safe-area-inset-bottom));
-  }
-  h1,h2,h3,h4,p{margin:0}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  [hidden]{display:none !important}
-  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 18px}
-  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 해 진 뒤의 거리: 짙은 청록 하늘, 흰 바탕, 로고의 금색은 '빌릴 수 있는 층'의 불빛에만 쓴다 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1622);--ink:light-dark(#141d29,#eaf1f0);--mut:light-dark(#5b626c,#a3b8bb);--line:light-dark(#dcd8d2,#2b394b);--soft:light-dark(#f1efec,#152234);--sky:#101c2c;--sky2:#0b1420;--lit:#f4c24a;--gold:#db9a1b;--act:light-dark(#101c2c,#f4c24a);--acti:light-dark(#fff,#141d29);--warn:light-dark(#a33a12,#ffb08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}h1,h2,h3{line-height:1.2;text-wrap:balance}a{color:inherit}img{max-width:100%}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn.on{background:var(--act);border-color:var(--act);color:var(--acti)}.btn:disabled{opacity:.5;cursor:default}
+select,input:not([type=checkbox]):not([type=file]),textarea{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+dialog{width:min(760px,100%);max-width:100%;max-height:94dvh;border:0;border-radius:10px;padding:0;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#071a1fcc}
+.num{font-variant-numeric:tabular-nums}.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 머리 */
+.top{background:var(--sky);color:#fff}.top .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;line-height:1.15}.logo small{display:block;font-weight:400;font-size:13px;color:#b9bfc8}.logo svg{height:38px;flex:none}
+.top .tel{font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.hero{background:linear-gradient(#101c2c,#4b4a55);color:#fff;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:700;padding-top:clamp(20px,3vw,40px);letter-spacing:-.02em}
+.hero p{color:#d3e1e2;margin-top:10px}
+#far{position:absolute;left:0;bottom:90px;width:100%;height:210px}
+#street{position:relative;display:flex;align-items:flex-end;overflow-x:auto;padding-block:20px 0;min-height:290px;scrollbar-width:none}
+#street button{flex:1 0 124px;max-width:170px;background:none;border:0;padding:0;color:#fff;cursor:pointer;text-align:center}
+#street button svg{display:block;width:100%;transition:transform .2s}#street button:hover svg{transform:translateY(-5px)}
+#street span{display:block;background:var(--sky2);padding:7px 2px 14px;font-size:13px;line-height:1.4;white-space:nowrap}#street b{display:block;font-size:15px}
+.ground{position:absolute;left:0;right:0;bottom:0;height:99px;background:var(--sky2)}
+/* 찾기 */
+.find{border-bottom:1px solid var(--line);padding-block:18px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px solid var(--ink)}
+.tabs button{border:0;background:none;min-height:56px;padding:6px 2px;font-weight:600;cursor:pointer;font-size:clamp(14px,3.8vw,18px);white-space:nowrap}.tabs button span{font-weight:400;color:var(--mut);font-size:13px;margin-left:4px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tabs button[aria-pressed=true] span{color:inherit}
+.gus{display:flex;flex-wrap:wrap;gap:6px;margin-block:14px}.gus button{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:4px 16px;cursor:pointer;font-weight:500}.gus button[aria-pressed=true]{background:var(--act);color:var(--acti);border-color:var(--act)}
+.opts{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:8px}@media(max-width:720px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts input{grid-column:1/-1}.opts select{padding-inline:6px;font-size:16px}}
+@media(max-width:520px){.tabs button span{display:block;margin:0;line-height:1}}
+/* 목록 */
+.list{padding-block:26px 56px}.list h2{font-size:24px;margin-bottom:16px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:30px 24px}
+.card{display:flex;flex-direction:column;cursor:pointer;border:0;background:none;text-align:left;padding:0}
+.pic{position:relative;aspect-ratio:4/3;background:linear-gradient(#101c2c,#4b4a55);overflow:hidden;border-radius:6px}.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{position:absolute;inset:auto 0 0;margin:auto;height:92%;max-width:80%}
+.tag{position:absolute;left:10px;top:10px;background:#fff;color:#141d29;font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px}.tag.hid{left:auto;right:10px;background:var(--lit)}
+.card h3{font-size:18px;margin-top:12px}.price{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.35;margin-top:2px}.price small{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:0}
+.card .facts{color:var(--mut);font-size:15px}.empty{grid-column:1/-1;background:var(--soft);padding:34px 22px;border-radius:8px}.empty h3{font-size:20px;margin-bottom:6px}.empty .btn{margin-top:14px}
+/* 상세 */
+#detail .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 8px 8px 18px;border-bottom:1px solid var(--line)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#101c2c}.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}.gal img{width:100%;height:min(62vw,430px);object-fit:contain;display:block}.gal figcaption{position:absolute;right:10px;bottom:10px;background:#071a1fcc;color:#fff;font-size:13px;padding:3px 9px;border-radius:4px}
+.gal .draw{height:280px;background:linear-gradient(#101c2c,#4b4a55);display:flex;justify-content:center;align-items:flex-end}.draw svg{height:94%}.gal .draw figcaption{bottom:auto;top:10px}
+.body{padding:20px 18px 24px}.body h2{font-size:25px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:16px;background:var(--soft);border-radius:8px}.three div{padding:12px 14px;font-size:14px;color:var(--mut)}.three b{display:block;font-size:clamp(17px,4.8vw,22px);color:var(--ink);line-height:1.3}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}@media(max-width:560px){.spec{grid-template-columns:1fr}}.spec div{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}.spec dt{flex:0 0 88px;color:var(--mut)}.spec dd{font-weight:500}
+.call{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}.call .btn{padding-inline:6px}
+/* 꼬리 */
+.ask{background:var(--soft)}.ask .w{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 48px;padding-block:44px;align-items:end}@media(max-width:720px){.ask .w{grid-template-columns:1fr}}.ask h2{font-size:clamp(25px,4vw,34px)}.ask .call{margin:0}
+footer{background:var(--sky2);color:#d3e1e2;font-size:15px}footer .w{padding-block:34px 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px}footer b{color:#fff}footer a{color:#fff}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141d29;color:#fff;border:1px solid #4c6a70;padding:11px 18px;border-radius:8px;z-index:99;max-width:92vw;width:max-content}#toast button{background:none;border:0;color:var(--lit);font-weight:700;cursor:pointer;min-height:32px}
 
-  /* ---------- header ---------- */
-  .site-head{
-    position:sticky;top:0;z-index:40;
-    background:rgba(11,22,44,.92);
-    -webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);
-    border-bottom:1px solid rgba(200,164,92,.22);
-  }
-  .head-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
-  .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .brand img{height:32px;width:auto;display:block}
-  .brand-txt{display:flex;flex-direction:column;line-height:1.1;min-width:0}
-  .brand-txt b{color:#fff;font-size:15px;font-weight:800;letter-spacing:.2px}
-  .brand-txt small{color:#A9B7CC;font-size:11px;letter-spacing:.1px;white-space:nowrap}
-  .head-nav{display:flex;align-items:center;gap:6px}
-  .head-nav a{
-    display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:999px;
-    font-size:13px;font-weight:700;color:#D8E0EC;border:1px solid rgba(255,255,255,.16);
-  }
-  .head-nav a.tel{border-color:rgba(200,164,92,.55);color:var(--gold-soft);background:rgba(200,164,92,.10)}
-  .head-nav a.ghost{display:none}
-
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative;overflow:hidden;
-    background:
-      radial-gradient(120% 90% at 85% -10%, rgba(200,164,92,.20) 0%, rgba(200,164,92,0) 60%),
-      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 55%, var(--navy-3) 100%);
-    color:#fff;padding:30px 0 26px;
-  }
-  .hero::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
-    background:linear-gradient(90deg,rgba(200,164,92,0),rgba(200,164,92,.6),rgba(200,164,92,0));
-  }
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:7px;
-    font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold-soft);
-    border:1px solid rgba(200,164,92,.42);border-radius:999px;padding:5px 12px;margin-bottom:14px;
-  }
-  .eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:22px}
-  .hero h1{font-size:29px;line-height:1.28;font-weight:800;letter-spacing:-.4px}
-  .hero h1 em{font-style:normal;color:var(--gold-soft)}
-  .hero .lead{margin-top:10px;color:#BBC7D8;font-size:14px;line-height:1.6;max-width:38em}
-
-  .search{margin-top:20px;position:relative}
-  .search input{
-    width:100%;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
-    background:rgba(255,255,255,.08);color:#fff;font-size:15px;padding:0 46px 0 44px;
-    outline:none;
-  }
-  .search input::placeholder{color:#9FAEC4}
-  .search input:focus{border-color:rgba(200,164,92,.75);background:rgba(255,255,255,.12)}
-  .search .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9FAEC4}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chip{
-    height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;
-    color:#C9D4E4;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);
-  }
-  .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231A08}
-  .chip-cap{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#8FA0B8;padding-right:2px}
-  /* 지역 칩: 좁은 화면에서 3열 그리드로 가지런히 */
-  @media (max-width:430px){
-    .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:center}
-    .chips .chip-cap{grid-column:1/-1;padding-right:0;margin-bottom:1px}
-    .chips .chip{width:100%;height:34px;padding:0 4px;font-size:12.5px;letter-spacing:-.2px}
-  }
-
-  /* type tabs (1차 필터) */
-  .typebar{
-    display:flex;gap:4px;margin-top:18px;padding:4px;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
-    border-radius:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  }
-  .typebar::-webkit-scrollbar{display:none}
-  .typebar button{
-    flex:1 0 auto;height:38px;padding:0 13px;border-radius:10px;
-    font-size:13.5px;font-weight:800;color:#C9D4E4;white-space:nowrap;letter-spacing:-.2px;
-    transition:background .18s ease,color .18s ease;
-  }
-  .typebar button:hover{color:#fff;background:rgba(255,255,255,.07)}
-  .typebar button[aria-pressed="true"]{background:var(--gold);color:#2A1E06;box-shadow:0 4px 12px rgba(200,164,92,.26)}
-  .typebar button[aria-pressed="true"]:hover{background:var(--gold)}
-  @media (max-width:430px){
-    .typebar button{padding:0 10px;font-size:12.5px}
-  }
-
-  /* share row */
-  .share{
-    display:flex;align-items:center;gap:8px;margin-top:12px;
-    padding:6px 7px 6px 11px;border-radius:10px;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
-  }
-  .share .sh-label{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#8FA0B8;white-space:nowrap}
-  .share .sh-url{
-    flex:1;min-width:0;font-size:11.5px;color:#C9D4E4;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .share button{
-    flex:none;height:28px;padding:0 10px;border-radius:8px;white-space:nowrap;
-    font-size:11.5px;font-weight:800;color:var(--gold-soft);
-    border:1px solid rgba(200,164,92,.45);background:rgba(200,164,92,.10);
-  }
-  .share button.done{background:var(--gold);border-color:var(--gold);color:#2A1E06}
-
-  .result-line{margin-top:14px;font-size:12.5px;color:#9FAEC4}
-  .result-line b{color:#fff;font-weight:700}
-
-  /* hero side card (desktop) */
-  .hero-side{display:none}
-  @media (min-width:900px){
-    .hero-grid{grid-template-columns:minmax(0,1fr) 316px;align-items:end;gap:34px}
-    .hero-side{display:block}
-    .hs-card{
-      background:rgba(255,255,255,.06);border:1px solid rgba(200,164,92,.34);
-      border-radius:16px;padding:18px;backdrop-filter:blur(6px);
-    }
-    .hs-label{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold-soft)}
-    .hs-phone{display:block;margin-top:8px;font-size:23px;font-weight:800;color:#fff;letter-spacing:-.3px}
-    .hs-hours{margin-top:4px;font-size:11.5px;color:#A9B7CC}
-    .hs-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-    .hs-btns a{height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800}
-    .hs-btns a svg{width:15px;height:15px}
-    .hs-call{background:var(--gold);color:#2A1E06}
-    .hs-kakao{background:rgba(254,229,0,.92);color:#3C1E1E}
-    .hs-note{margin-top:12px;font-size:11px;line-height:1.6;color:#93A3BA}
-  }
-
-  /* ---------- section ---------- */
-  .section{padding:24px 0 8px}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
-  .sec-head h2{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
-  .sec-head p{font-size:12.5px;color:var(--muted)}
-
-  /* ---------- cards ---------- */
-  .cards{display:grid;grid-template-columns:1fr;gap:16px}
-  @media (min-width:720px){.cards{grid-template-columns:1fr 1fr}}
-  @media (min-width:1040px){.cards{grid-template-columns:repeat(3,1fr);gap:18px}}
-
-  .card{
-    background:#fff;border-radius:var(--radius);overflow:hidden;
-    box-shadow:var(--shadow);border:1px solid rgba(226,231,239,.9);
-    display:flex;flex-direction:column;
-  }
-  .card-media{position:relative;aspect-ratio:4/3;background:#0D1A30;overflow:hidden}
-  .card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-  .card:hover .card-media img{transform:scale(1.03)}
-  .media-tags{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
-  .tag{
-    display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
-    font-size:11.5px;font-weight:800;letter-spacing:.02em;
-    background:rgba(11,22,44,.82);color:#fff;backdrop-filter:blur(4px);
-  }
-  .tag.gold{background:var(--gold);color:#2A1E06}
-  .tag.line{background:rgba(255,255,255,.9);color:var(--navy-2)}
-  .card-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .card-id{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
-  .card-title{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.35;letter-spacing:-.3px}
-  .card-loc{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
-  .card-loc svg{width:13px;height:13px;flex:none;color:var(--gold)}
-
-  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border-radius:12px;overflow:hidden;border:1px solid var(--line-soft)}
-  .prices div{background:#fff;padding:9px 8px}
-  .prices span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
-  .prices strong{display:block;font-size:13.5px;color:var(--ink);font-weight:800;margin-top:2px;letter-spacing:-.3px;white-space:nowrap}
-  .prices em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);margin-left:1px}
-
-  .facts{display:flex;flex-wrap:wrap;gap:6px}
-  .fact{font-size:11.5px;font-weight:700;color:#4C5F7A;background:#F3F6FA;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
-  .card-foot{margin-top:auto;display:flex;gap:8px}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:800;letter-spacing:-.2px;
-  }
-  .btn.navy{background:var(--navy-2);color:#fff;flex:1}
-  .btn.navy:hover{background:#0c1b34}
-  .btn.gold{background:var(--gold);color:#2A1E06}
-  .btn.out{border:1px solid var(--line);color:var(--navy-2);background:#fff}
-  .btn svg{width:16px;height:16px}
-
-  .empty{
-    grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
-    padding:34px 20px;text-align:center;color:var(--muted);font-size:14px;
-  }
-  .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-  .empty .empty-sub{margin-top:4px;font-size:13px;line-height:1.65;max-width:28em;margin-left:auto;margin-right:auto}
-  .empty .empty-act{margin-top:16px;height:44px;display:inline-flex}
-  .empty .empty-jump{display:block;margin:12px auto 0;font-size:12.5px;font-weight:800;color:var(--navy-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(11,22,44,.28)}
-  .empty .empty-tip{margin-top:10px;font-size:11.5px;color:#94A2B5}
-
-  /* ---------- notice strip ---------- */
-  .strip{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
-  .strip ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.7;color:#54657E}
-  .strip li::marker{color:var(--gold)}
-  .strip b{color:var(--ink)}
-
-  /* ---------- footer ---------- */
-  .site-foot{margin-top:28px;background:var(--navy);color:#B9C5D6;padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
-  .foot-top{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
-  .foot-brand{display:flex;align-items:center;gap:10px}
-  .foot-brand img{height:36px;width:auto}
-  .foot-brand b{display:block;color:#fff;font-size:15px;font-weight:800}
-  .foot-brand small{display:block;color:#93A3BA;font-size:11.5px;margin-top:2px}
-  .foot-info{font-size:12.5px;line-height:1.85;color:#A9B7CC}
-  .foot-info b{color:#fff;font-weight:700}
-  .foot-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .foot-links a{font-size:12.5px;font-weight:700;color:#CBD6E4;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 12px}
-  .foot-note{margin-top:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:11.5px;line-height:1.7;color:#8797AE}
-
-  /* ---------- mobile action bar ---------- */
-  .actionbar{
-    position:fixed;left:0;right:0;bottom:0;z-index:45;
-    display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;
-    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-    background:rgba(255,255,255,.96);border-top:1px solid var(--line);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  }
-  .actionbar a{height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800}
-  .actionbar a svg{width:16px;height:16px}
-  .actionbar .ab-call{border:1px solid var(--line);color:var(--navy-2);background:#fff}
-  .actionbar .ab-kakao{background:#FEE500;color:#3C1E1E}
-  .actionbar .ab-consult{background:var(--navy-2);color:#fff}
-  @media (min-width:760px){.actionbar{display:none}body{padding-bottom:0}}
-
-  /* ---------- modal ---------- */
-  dialog.modal{
-    padding:0;border:0;border-radius:20px;max-width:860px;width:calc(100% - 24px);
-    max-height:92vh;background:#fff;color:var(--text);overflow:hidden;
-    box-shadow:0 30px 80px rgba(6,14,28,.45);
-  }
-  dialog.modal::backdrop{background:rgba(6,14,28,.62);backdrop-filter:blur(3px)}
-  .m-inner{max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .m-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;padding:11px 14px}
-  .m-bar .m-id{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--gold-soft)}
-  .m-bar .m-close{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#fff}
-  .m-bar .m-close svg{width:16px;height:16px}
-
-  .gallery{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;background:#0D1A30;aspect-ratio:4/3;max-height:min(48vh,380px);scrollbar-width:none}
-  .gallery::-webkit-scrollbar{display:none}
-  .gallery img,.gallery .slide{flex:0 0 100%;scroll-snap-align:center;object-fit:cover;width:100%;height:100%;display:block}
-  .g-cap{padding:8px 16px;font-size:11.5px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line-soft)}
-
-  .m-body{padding:18px 16px 22px}
-  .m-title{font-size:20px;font-weight:800;color:var(--ink);line-height:1.32;letter-spacing:-.4px}
-  .m-loc{margin-top:6px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px}
-  .m-loc svg{width:14px;height:14px;color:var(--gold)}
-  .m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-
-  .m-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:16px;border:1px solid var(--line)}
-  .m-prices div{background:#F8FAFD;padding:12px 10px}
-  .m-prices span{display:block;font-size:11px;font-weight:800;color:var(--muted)}
-  .m-prices strong{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.3px}
-  .m-prices small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
-  @media (max-width:430px){
-    .m-prices div{padding:11px 7px}
-    .m-prices strong{font-size:12.5px;letter-spacing:-.4px}
-    .m-prices span{font-size:10.5px}
-  }
-
-  .spec{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
-  .spec-row{display:grid;grid-template-columns:96px 1fr;border-bottom:1px solid var(--line-soft);font-size:13.5px}
-  .spec-row:last-child{border-bottom:0}
-  .spec-row dt{background:#F8FAFD;padding:10px 12px;color:#5B6D86;font-weight:700;font-size:12.5px;margin:0}
-  .spec-row dd{margin:0;padding:10px 12px;color:var(--ink);font-weight:600}
-  .spec-row dd.na{color:#8A7A52;font-weight:600;font-size:12.5px}
-
-  .sub-h{font-size:13px;font-weight:800;color:var(--ink);margin:20px 0 8px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
-  .sub-h::before{content:"";width:3px;height:13px;background:var(--gold);border-radius:2px}
-
-  .floor-tbl{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .floor-tbl th,.floor-tbl td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left}
-  .floor-tbl th{background:#F8FAFD;color:#5B6D86;font-weight:800;font-size:12px}
-  .floor-tbl td:last-child,.floor-tbl th:last-child{text-align:right}
-  .floor-tbl tr:last-child td{border-bottom:0}
-
-  .m-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
-  .m-cta .btn{height:46px}
-  .m-cta .wide{grid-column:1/-1}
-  .m-cta .btn.shorts{background:#FF0033;color:#fff}
-  .m-note{margin-top:14px;font-size:11.5px;line-height:1.65;color:#8A97A9;background:#F8FAFD;border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px}
-  .m-note b{color:#6C7C92}
-  @media (min-width:640px){
-    .m-body{padding:22px 24px 26px}
-    .spec-row{grid-template-columns:120px 1fr}
-    .m-cta{grid-template-columns:1fr 1fr 1fr}
-    .m-cta .wide{grid-column:auto}
-  }
-  @media (min-width:900px){
-    .hero{padding:46px 0 40px}
-    .hero h1{font-size:40px}
-    .hero .lead{font-size:15px}
-    .head-nav a.ghost{display:inline-flex}
-    .head-in{height:64px}
-  }
-</style>
-</head>
-<body id="top">
-
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="빌딩각 신화공인중개사사무소 홈">
-      <img src="assets/logo-buildinggak.png" alt="" width="34" height="32">
-      <span class="brand-txt"><b>빌딩각</b><small>신화공인중개사사무소</small></span>
-    </a>
-    <nav class="head-nav">
-      <a class="ghost" href="#listings">매물</a>
-      <a class="ghost" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a>
-      <a class="tel" href="tel:01031513821">010-3151-3821</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="wrap">
-   <div class="hero-grid">
-    <div class="hero-main">
-    <span class="eyebrow" id="heroEyebrow">강남 논현동 · 역삼동 통임대</span>
-    <h1 id="heroTitle">강남 업무용 빌딩<br><em>통임대 매물</em> 한눈에</h1>
-    <p class="lead" id="heroLead">현장에서 확인한 조건 그대로 정리했습니다. 보증금·월세·면적·주차까지 비교하고 바로 상담하세요.</p>
-
-    <div class="typebar" role="group" aria-label="매물 유형">
-      <button type="button" data-type="all" aria-pressed="true">전체</button>
-      <button type="button" data-type="office" aria-pressed="false">사무실</button>
-      <button type="button" data-type="retail" aria-pressed="false">상가</button>
-      <button type="button" data-type="luxury" aria-pressed="false">고급주택</button>
-      <button type="button" data-type="building" aria-pressed="false">꼬마빌딩</button>
-    </div>
-
-    <div class="search">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" placeholder="매물번호·지역·건물명 검색" aria-label="매물 검색">
-    </div>
-    <div class="chips" role="group" aria-label="지역 필터">
-      <span class="chip-cap">지역</span>
-      <button class="chip" data-filter="all" aria-pressed="true">전체</button>
-      <button class="chip" data-filter="강남" aria-pressed="false">강남</button>
-      <button class="chip" data-filter="서초" aria-pressed="false">서초</button>
-      <button class="chip" data-filter="송파" aria-pressed="false">송파</button>
-      <button class="chip" data-filter="용산" aria-pressed="false">용산</button>
-      <button class="chip" data-filter="성동" aria-pressed="false">성동</button>
-    </div>
-    <p class="result-line"><b id="count">3</b>건의 매물 · 매물번호를 누르면 상세 조건이 열립니다</p>
-    <div class="share">
-      <span class="sh-label">유형 링크</span>
-      <span class="sh-url" id="shareUrl">sinhwa-listings/</span>
-      <button type="button" id="copyLink" aria-label="현재 유형 링크 복사">링크 복사</button>
-    </div>
-    </div>
-
-    <aside class="hero-side">
-      <div class="hs-card">
-        <span class="hs-label">바로 상담</span>
-        <a class="hs-phone" href="tel:01031513821">010-3151-3821</a>
-        <p class="hs-hours">월~토 10:00–19:00 / 일요일 휴무</p>
-        <div class="hs-btns">
-          <a class="hs-call" href="tel:01031513821">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.5v3a2.2 2.2 0 0 1-2.4 2.2C11.3 19.1 4.9 12.7 4.4 5.9A2.2 2.2 0 0 1 6.6 3.5z"/></svg>
-            전화
-          </a>
-          <a class="hs-kakao" href="https://open.kakao.com/o/sEqbsjZi" target="_blank" rel="noopener">카톡 상담</a>
-        </div>
-        <p class="hs-note">원하는 조건(지역·평수·예산)을 알려주시면 맞는 매물을 추려 드립니다.</p>
-      </div>
-    </aside>
-   </div>
-  </div>
+/* 석재와 불빛 */
+h1,.list h2,.card h3,.body h2,.ask h2,.empty h3{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;font-weight:600;letter-spacing:-.01em}
+.top{position:absolute;inset:0 0 auto;z-index:3;background:none}.top .w{min-height:84px}
+.top .tel{font-weight:500}
+.hero{background:#101c2c;min-height:clamp(560px,50vw,860px);display:flex;align-items:center}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}.hero img{object-fit:cover;object-position:78% 60%}
+.hero>.w{position:relative;width:100%}.hero h1{font-size:clamp(33px,4.3vw,62px);font-weight:600;line-height:1.36;padding:0;text-shadow:0 1px 24px #0b142080}
+.hero p{font-size:17px;margin-top:18px;color:#f1ede7;text-shadow:0 0 14px #0b1420,0 0 3px #0b1420}
+.hero .btn{margin-top:32px;background:#e9dfcf;border-color:#e9dfcf;color:#141d29;border-radius:2px;min-width:148px;min-height:52px}
+.hero small{position:absolute;right:14px;bottom:10px;font-size:12px;color:#d9d4ccb0}
+.btn,select,input:not([type=checkbox]):not([type=file]),.pic,.three,.empty,dialog,.tag{border-radius:2px}
+.find{padding-block:30px 24px}.tabs{border-bottom:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -3px var(--gold)}.tabs button[aria-pressed=true] span{color:var(--mut)}
+.gus button{border-radius:2px}
+.list{padding-block:44px 84px}.list h2{font-size:28px;margin-bottom:24px}.card h3{font-size:21px;margin-top:18px}.price{margin-top:6px;font-weight:600}
+@media(min-width:900px){.card:only-child{grid-column:1/-1;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:52px}.card:only-child .pic{grid-row:1/-1;aspect-ratio:16/10}.card:only-child h3{grid-row:2/3;grid-column:2;font-size:32px;margin:0;align-self:end}.card:only-child h3{grid-row:1}.card:only-child .price{grid-column:2;grid-row:2;font-size:30px;margin-top:16px}.card:only-child .facts{grid-column:2;grid-row:3;margin-top:14px;font-size:16px;line-height:1.8}.card:only-child .price small{display:block}}
+.ask .w{padding-block:72px}
+.three b{font-size:clamp(16px,4.2vw,22px)}
+@media(max-width:760px){.hero{min-height:0;height:calc(147.6vw + 78px);align-items:flex-start;background:#0a1a2c}.hero picture{top:auto;height:147.6vw}.hero img{object-position:50% 100%;-webkit-mask:linear-gradient(#0000,#000 14%);mask:linear-gradient(#0000,#000 14%)}.hero>.w{margin-block:0;padding-top:92px}.three div{padding:12px 9px}.three b{font-size:15px;letter-spacing:-.03em;white-space:nowrap}.hero h1{font-size:clamp(25px,7.4vw,46px);line-height:1.34}.hero p,.hero .btn{display:none}.top .w{min-height:72px}}
+</style></head><body><div id="page">
+<header class="top"><div class="w">
+ <a class="logo" href="#all"><svg viewBox="0 0 76 146" fill="none" stroke="#db9a1b" stroke-width="5" aria-hidden="true"><path d="M3 143V5l39 29v109zM42 74h31v69H42"/><path d="M48 141c0-15 11-25 23-25v25z" fill="#f4c24a" stroke="none"/></svg><span>빌딩각<small>신화공인중개사사무소</small></span></a>
+ <a class="tel num" href="tel:0234445666">02-3444-5666</a>
+</div></header>
+<section class="hero"><picture><source media="(max-width:760px)" srcset="assets/hero-tall.jpg"><img src="assets/hero-wide.jpg" alt="해 질 녘, 한 층에만 불이 켜진 석재 빌딩" fetchpriority="high"></picture>
+ <div class="w"><h1>강남 임대 매물,<br>불 켜진 층을 빌려드립니다</h1><p>강남·서초·송파·용산·성동의 사무실, 고급주택, 꼬마빌딩, 상가</p><a class="btn" href="#cards" data-go>매물 보기</a></div><small>연출 이미지</small><svg id="far" hidden></svg><i class="ground" hidden></i><div id="street" hidden></div>
 </section>
-
-<main class="wrap">
-  <section class="section" id="listings">
-    <div class="sec-head">
-      <h2 id="listTitle">등록 매물</h2>
-      <p id="listSub">2026.12 기준</p>
-    </div>
-
-    <div class="cards" id="cards">
-
-      <!-- ===== SH-0001 ===== -->
-      <article class="card" data-type="office" data-region="강남" data-key="sh-0001 sh0001 논현동 논현동84 논현 84 송암빌딩 송암 7층 전층 통임대 강남 사무실">
-        <div class="card-media">
-          <img src="assets/sh0001-01-openoffice.jpg" alt="송암빌딩 7층 오픈 오피스 전경" width="1400" height="1050">
-          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag">SH-0001</span><span class="tag line">사무실</span></div>
-        </div>
-        <div class="card-body">
-          <p class="card-id">SH-0001 · 논현동 · 사무실</p>
-          <h3 class="card-title">논현동 84 송암빌딩<br>7층 전층 통임대</h3>
-          <p class="card-loc">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            강남구 논현동 84 · 1층 신한은행
-          </p>
-          <div class="prices">
-            <div><span>보증금</span><strong>2억 6,284<em>만</em></strong></div>
-            <div><span>월세</span><strong>2,103<em>만</em></strong></div>
-            <div><span>관리비</span><strong>1,156.5<em>만</em></strong></div>
-          </div>
-          <div class="facts">
-            <span class="fact">공급 262.8평</span>
-            <span class="fact">전용 175.0평</span>
-            <span class="fact">주차 5대</span>
-            <span class="fact">협의 입주</span>
-          </div>
-          <div class="card-foot">
-            <button class="btn navy" data-open="SH-0001">상세 보기</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== 샘플 A ===== -->
-      <article class="card" data-type="building" data-region="강남" data-key="샘플a 샘플 a 역삼동 역삼 699-13 69913 단독사옥 통임대 선릉역 강남 꼬마빌딩 사옥">
-        <div class="card-media">
-          <img src="assets/sample-a.svg?v=2" alt="역삼동 699-13 단독 사옥 이미지 준비 중" width="1200" height="900">
-          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">꼬마빌딩</span></div>
-        </div>
-        <div class="card-body">
-          <p class="card-id">샘플 A · 역삼동 · 꼬마빌딩</p>
-          <h3 class="card-title">역삼동 699-13<br>단독 사옥 통임대</h3>
-          <p class="card-loc">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            강남구 역삼동 699-13 · 선릉역 도보 5분
-          </p>
-          <div class="prices">
-            <div><span>보증금</span><strong>2억</strong></div>
-            <div><span>월세</span><strong>2,300<em>만</em></strong></div>
-            <div><span>관리비</span><strong>없음</strong></div>
-          </div>
-          <div class="facts">
-            <span class="fact">147.0평</span>
-            <span class="fact">B1~4층</span>
-            <span class="fact">즉시입주</span>
-            <span class="fact">주차 4대</span>
-          </div>
-          <div class="card-foot">
-            <button class="btn navy" data-open="SAMPLE-A">상세 보기</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== 샘플 B ===== -->
-      <article class="card" data-type="building" data-region="강남" data-key="샘플b 샘플 b 역삼동 역삼 704-1 7041 단독사옥 통임대 강남 꼬마빌딩 사옥">
-        <div class="card-media">
-          <img src="assets/sample-b.svg?v=2" alt="역삼동 704-1 단독 사옥 이미지 준비 중" width="1200" height="900">
-          <div class="media-tags"><span class="tag gold">통임대</span><span class="tag line">꼬마빌딩</span></div>
-        </div>
-        <div class="card-body">
-          <p class="card-id">샘플 B · 역삼동 · 꼬마빌딩</p>
-          <h3 class="card-title">역삼동 704-1<br>단독 사옥 통임대</h3>
-          <p class="card-loc">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            강남구 역삼동 704-1
-          </p>
-          <div class="prices">
-            <div><span>보증금</span><strong>2억</strong></div>
-            <div><span>월세</span><strong>2,700<em>만</em></strong></div>
-            <div><span>관리비</span><strong>없음</strong></div>
-          </div>
-          <div class="facts">
-            <span class="fact">211.7평</span>
-            <span class="fact">B1~5층</span>
-            <span class="fact">즉시입주</span>
-            <span class="fact">주차 5대</span>
-          </div>
-          <div class="card-foot">
-            <button class="btn navy" data-open="SAMPLE-B">상세 보기</button>
-          </div>
-        </div>
-      </article>
-
-      <div class="empty" id="empty" hidden>
-        <strong id="emptyTitle">해당 조건의 매물이 없습니다</strong>
-        <p class="empty-sub" id="emptyDesc">다른 지역이나 매물번호로 검색해 보시고, 원하시는 조건을 알려주시면 맞춰 찾아 드립니다.</p>
-        <a class="btn gold empty-act" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담 신청</a>
-        <button type="button" class="empty-jump" id="emptyJump" hidden>지금 등록된 강남 매물 보기</button>
-        <p class="empty-tip">전화 010-3151-3821 · 카톡 tkdgh3821</p>
-      </div>
-    </div>
-
-    <div class="strip">
-      <ul>
-        <li><b>SH-0001</b>은 실제 매물 사진과 조건입니다. <b>샘플 A·B</b>는 페이지 구성을 보여드리기 위한 시안으로, 세부 조건과 사진은 실제 매물과 다를 수 있습니다.</li>
-        <li>모든 금액은 월 단위이며, 관리비의 부가세(VAT) 포함 여부는 매물별로 표기했습니다.</li>
-        <li>계약 전 등기사항전부증명서·건축물대장 확인과 현장 답사를 함께 진행합니다.</li>
-      </ul>
-    </div>
-  </section>
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <img src="assets/logo-buildinggak.png" alt="">
-        <span><b>신화공인중개사사무소</b><small>빌딩각 | Building Gak</small></span>
-      </div>
-      <div class="foot-info">
-        <b>서울 강남구 논현동 195번지 1층</b><br>
-        상담 시간 월~토 10:00–19:00 / 일요일 휴무<br>
-        전화 <b>010-3151-3821</b> · 카톡 ID <b>tkdgh3821</b>
-      </div>
-    </div>
-    <div class="foot-links">
-      <a href="tel:01031513821">전화 상담</a>
-      <a href="https://open.kakao.com/o/sEqbsjZi" target="_blank" rel="noopener">카톡 상담</a>
-      <a href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담 접수</a>
-      <a href="https://www.youtube.com/@buildinggak" target="_blank" rel="noopener">유튜브 빌딩각</a>
-    </div>
-    <p class="foot-note">
-      본 페이지는 첫 시안입니다. 게재된 매물 정보는 임대인의 사정에 따라 예고 없이 변경·종료될 수 있으며,
-      계약 조건은 현장 확인과 임대인 협의로 확정됩니다. 샘플 매물의 사진과 일부 항목은 추후 실제 자료로 교체됩니다.
-    </p>
-  </div>
-</footer>
-
-<div class="actionbar">
-  <a class="ab-call" href="tel:01031513821">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.5v3a2.2 2.2 0 0 1-2.4 2.2C11.3 19.1 4.9 12.7 4.4 5.9A2.2 2.2 0 0 1 6.6 3.5z"/></svg>
-    전화
-  </a>
-  <a class="ab-kakao" href="https://open.kakao.com/o/sEqbsjZi" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.9 3 3 6.1 3 9.9c0 2.4 1.5 4.5 3.8 5.8l-.9 3.4 3.7-2c.8.2 1.6.3 2.4.3 5.1 0 9-3.1 9-6.9S17.1 3 12 3z"/></svg>
-    카톡
-  </a>
-  <a class="ab-consult" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a>
+<section class="find"><div class="w">
+ <div class="tabs" id="tabs" role="group" aria-label="매물 종류"></div>
+ <div class="gus" id="gus" role="group" aria-label="지역"></div>
+ <div class="opts"><input id="q" type="search" placeholder="동·지번·건물명·매물번호" aria-label="매물 검색">
+ <select id="frent" aria-label="월세"><option value="">월세 전체</option><option value="300">300만 이하</option><option value="500">500만 이하</option><option value="1000">1,000만 이하</option><option value="3000">3,000만 이하</option></select>
+ <select id="farea" aria-label="전용면적"><option value="">면적 전체</option><option value="99">30평 이상</option><option value="165">50평 이상</option><option value="330">100평 이상</option><option value="661">200평 이상</option></select>
+ <select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="low">월세 낮은순</option><option value="big">면적 넓은순</option></select></div>
+</div></section>
+<main class="list"><div class="w"><h2 id="count">매물</h2><div id="cards"></div></div></main>
+<section class="ask"><div class="w"><div><h2>찾는 조건을 알려주시면 맞는 매물을 골라 드립니다</h2><p class="mut" style="margin-top:8px">지역, 평수, 예산, 입주 시기만 알려주세요. 계약 전 등기사항증명서와 건축물대장을 함께 확인하고 현장을 안내합니다.</p></div>
+ <div class="call"><a class="btn on" href="tel:0234445666">전화</a><a class="btn" href="https://open.kakao.com/o/sEqbsjZi">카카오톡</a><a class="btn" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a></div></div></section>
+<footer><div class="w"><div><b>신화공인중개사사무소</b><br>대표 공인중개사 박정주<br>등록번호 <span class="num">9250-11632</span><br>서울 강남구 강남대로118길 70, 101호 (논현동)</div>
+<div>대표전화 <a class="num" href="tel:0234445666">02-3444-5666</a><br>소속공인중개사 이상호 <a class="num" href="tel:01031513821">010-3151-3821</a><br>카카오톡 tkdgh3821<br>월~토 10:00–19:00, 일요일 휴무<br><a href="https://www.youtube.com/@buildinggak">유튜브 빌딩각</a></div>
+<div>매물은 임대인 사정에 따라 변경되거나 종료될 수 있습니다. ‘확인 중’ 항목은 문의 주시면 건축물대장과 현장을 확인해 안내합니다.</div></div></footer>
+<dialog id="detail" aria-label="매물 상세"></dialog>
 </div>
-
-<!-- ================= 모달 ================= -->
-
-<dialog class="modal" id="modal-SH-0001" aria-label="SH-0001 논현동 84 송암빌딩 7층 전층 통임대 상세">
-  <div class="m-inner">
-    <div class="m-bar">
-      <span class="m-id">SH-0001</span>
-      <button class="m-close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="gallery">
-      <img src="assets/sh0001-01-openoffice.jpg" alt="7층 오픈 오피스 전경">
-      <img src="assets/sh0001-02-lounge.jpg" alt="라운지 전경" loading="lazy">
-      <img src="assets/sh0001-03-meeting.jpg" alt="8인 회의실" loading="lazy">
-      <img src="assets/sh0001-04-ceo.jpg" alt="대표실 겸 접견실" loading="lazy">
-      <img src="assets/sh0001-05-training.jpg" alt="교육장" loading="lazy">
-      <img src="assets/sh0001-06-pantry.jpg" alt="탕비실" loading="lazy">
-      <img src="assets/sh0001-07-lobby.jpg" alt="1층 로비" loading="lazy">
-    </div>
-    <p class="g-cap">사진 7장 · 좌우로 넘겨 보세요</p>
-
-    <div class="m-body">
-      <h2 class="m-title">논현동 84 송암빌딩 7층 전층 통임대</h2>
-      <p class="m-loc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        강남구 논현동 84 · 7층 전층 · 1층 신한은행
-      </p>
-      <div class="m-chips">
-        <span class="tag gold">통임대</span>
-        <span class="fact">실사진</span>
-        <span class="fact">협의 입주</span>
-        <span class="fact">유튜브 쇼츠</span>
-      </div>
-
-      <div class="m-prices">
-        <div><span>보증금</span><strong>2억 6,284만 원</strong></div>
-        <div><span>월세</span><strong>2,103만 원</strong></div>
-        <div><span>관리비</span><strong>1,156.5만 원</strong><small>VAT 별도</small></div>
-      </div>
-
-      <dl class="spec">
-        <div class="spec-row"><dt>층</dt><dd>7층 전층 (통임대)</dd></div>
-        <div class="spec-row"><dt>공급면적</dt><dd>262.8평</dd></div>
-        <div class="spec-row"><dt>전용면적</dt><dd>175.0평</dd></div>
-        <div class="spec-row"><dt>주차</dt><dd>유료 5대 (대당 월 15만 원)</dd></div>
-        <div class="spec-row"><dt>입주</dt><dd>협의 가능</dd></div>
-        <div class="spec-row"><dt>건물</dt><dd>1층 신한은행 입점</dd></div>
-        <div class="spec-row"><dt>매물번호</dt><dd>SH-0001</dd></div>
-      </dl>
-
-      <h3 class="sub-h">구성</h3>
-      <div class="facts">
-        <span class="fact">대표실</span>
-        <span class="fact">회의실 (8인)</span>
-        <span class="fact">교육장</span>
-        <span class="fact">탕비실</span>
-        <span class="fact">라운지</span>
-        <span class="fact">오픈 오피스</span>
-        <span class="fact">복사실</span>
-      </div>
-
-      <div class="m-cta">
-        <a class="btn navy" href="tel:01031513821">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.5v3a2.2 2.2 0 0 1-2.4 2.2C11.3 19.1 4.9 12.7 4.4 5.9A2.2 2.2 0 0 1 6.6 3.5z"/></svg>
-          전화
-        </a>
-        <a class="btn gold" href="https://open.kakao.com/o/sEqbsjZi" target="_blank" rel="noopener">카톡</a>
-        <a class="btn out" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a>
-        <a class="btn shorts wide" href="https://youtube.com/shorts/PtQFkYZ71zU" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          유튜브 쇼츠로 보기
-        </a>
-      </div>
-      <p class="m-note"><b>안내</b> — 사진은 실제 7층 내부이며, 재실 인원의 얼굴과 타사 상호는 최소한으로 가림 처리했습니다. 관리비는 VAT 별도입니다.</p>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="modal" id="modal-SAMPLE-A" aria-label="샘플 A 역삼동 699-13 단독 사옥 통임대 상세">
-  <div class="m-inner">
-    <div class="m-bar">
-      <span class="m-id">샘플 A · 시안</span>
-      <button class="m-close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="gallery"><img src="assets/sample-a.svg?v=2" alt="역삼동 699-13 단독 사옥 이미지 준비 중"></div>
-    <p class="g-cap">실사진 업데이트 예정 · 좌우로 넘겨 보세요</p>
-
-    <div class="m-body">
-      <h2 class="m-title">역삼동 699-13 단독 사옥 통임대</h2>
-      <p class="m-loc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        강남구 역삼동 699-13 · 선릉역 도보 5분
-      </p>
-      <div class="m-chips">
-        <span class="tag gold">통임대</span>
-        <span class="tag line">샘플 A</span>
-        <span class="fact">단독 사옥</span>
-        <span class="fact">즉시입주</span>
-      </div>
-
-      <div class="m-prices">
-        <div><span>보증금</span><strong>2억 원</strong></div>
-        <div><span>월세</span><strong>2,300만 원</strong></div>
-        <div><span>관리비</span><strong>없음</strong></div>
-      </div>
-
-      <dl class="spec">
-        <div class="spec-row"><dt>규모</dt><dd>지하1층 ~ 지상4층 단독</dd></div>
-        <div class="spec-row"><dt>면적</dt><dd>공급·전용 485.8㎡ (147.0평)</dd></div>
-        <div class="spec-row"><dt>주차</dt><dd>무료 4대</dd></div>
-        <div class="spec-row"><dt>입주</dt><dd>즉시입주</dd></div>
-        <div class="spec-row"><dt>준공</dt><dd>2024.06.20</dd></div>
-        <div class="spec-row"><dt>설비</dt><dd>E/V · 개별냉난방 · 천장형 냉난방 · 탕비실</dd></div>
-        <div class="spec-row"><dt>건축물 용도</dt><dd class="na">상세 문의 시 안내 (시안 샘플)</dd></div>
-        <div class="spec-row"><dt>화장실 수</dt><dd class="na">상세 문의 시 안내 (시안 샘플)</dd></div>
-        <div class="spec-row"><dt>방향</dt><dd class="na">상세 문의 시 안내 (시안 샘플)</dd></div>
-      </dl>
-
-      <h3 class="sub-h">층별 면적</h3>
-      <table class="floor-tbl">
-        <thead><tr><th>층</th><th>면적</th></tr></thead>
-        <tbody>
-          <tr><td>지하1층</td><td>29.6평</td></tr>
-          <tr><td>1층</td><td>29.6평</td></tr>
-          <tr><td>2층</td><td>35.3평</td></tr>
-          <tr><td>3층</td><td>29.3평</td></tr>
-          <tr><td>4층</td><td>23.0평</td></tr>
-        </tbody>
-      </table>
-
-      <div class="m-cta">
-        <a class="btn navy" href="tel:01031513821">전화</a>
-        <a class="btn gold" href="https://open.kakao.com/o/sEqbsjZi" target="_blank" rel="noopener">카톡</a>
-        <a class="btn out" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a>
-      </div>
-      <p class="m-note"><b>시안 안내</b> — 이 매물은 페이지 구성을 보여드리기 위한 샘플입니다. 외관 사진은 실사진으로 교체 예정이며, 표기되지 않은 항목은 임의로 적지 않고 상담 시 안내합니다.</p>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="modal" id="modal-SAMPLE-B" aria-label="샘플 B 역삼동 704-1 단독 사옥 통임대 상세">
-  <div class="m-inner">
-    <div class="m-bar">
-      <span class="m-id">샘플 B · 시안</span>
-      <button class="m-close" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="gallery"><img src="assets/sample-b.svg?v=2" alt="역삼동 704-1 단독 사옥 이미지 준비 중"></div>
-    <p class="g-cap">실사진 업데이트 예정 · 좌우로 넘겨 보세요</p>
-
-    <div class="m-body">
-      <h2 class="m-title">역삼동 704-1 단독 사옥 통임대</h2>
-      <p class="m-loc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        강남구 역삼동 704-1
-      </p>
-      <div class="m-chips">
-        <span class="tag gold">통임대</span>
-        <span class="tag line">샘플 B</span>
-        <span class="fact">단독 사옥</span>
-        <span class="fact">즉시입주</span>
-      </div>
-
-      <div class="m-prices">
-        <div><span>보증금</span><strong>2억 원</strong></div>
-        <div><span>월세</span><strong>2,700만 원</strong></div>
-        <div><span>관리비</span><strong>없음</strong></div>
-      </div>
-
-      <dl class="spec">
-        <div class="spec-row"><dt>규모</dt><dd>지하1층 ~ 지상5층 단독</dd></div>
-        <div class="spec-row"><dt>면적</dt><dd>공급·전용 699.8㎡ (211.7평)</dd></div>
-        <div class="spec-row"><dt>주차</dt><dd>무료 5대</dd></div>
-        <div class="spec-row"><dt>입주</dt><dd>즉시입주</dd></div>
-        <div class="spec-row"><dt>준공</dt><dd>2025.07.16</dd></div>
-        <div class="spec-row"><dt>설비</dt><dd>E/V · 개별냉난방 · 천장형 냉난방 · 탕비 공간</dd></div>
-        <div class="spec-row"><dt>건축물 용도</dt><dd class="na">상세 문의 시 안내 (시안 샘플)</dd></div>
-        <div class="spec-row"><dt>화장실 수</dt><dd class="na">상세 문의 시 안내 (시안 샘플)</dd></div>
-        <div class="spec-row"><dt>방향</dt><dd class="na">상세 문의 시 안내 (시안 샘플)</dd></div>
-      </dl>
-
-      <h3 class="sub-h">층별 면적</h3>
-      <table class="floor-tbl">
-        <thead><tr><th>층</th><th>면적</th></tr></thead>
-        <tbody>
-          <tr><td>지하1층</td><td>47.46평</td></tr>
-          <tr><td>1층</td><td>15.81평</td></tr>
-          <tr><td>2층</td><td>41.94평</td></tr>
-          <tr><td>3층</td><td>37.75평</td></tr>
-          <tr><td>4층</td><td>27.50평</td></tr>
-          <tr><td>5층</td><td>18.71평</td></tr>
-        </tbody>
-      </table>
-
-      <div class="m-cta">
-        <a class="btn navy" href="tel:01031513821">전화</a>
-        <a class="btn gold" href="https://open.kakao.com/o/sEqbsjZi" target="_blank" rel="noopener">카톡</a>
-        <a class="btn out" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a>
-      </div>
-      <p class="m-note"><b>시안 안내</b> — 이 매물은 페이지 구성을 보여드리기 위한 샘플입니다. 외관 사진은 실사진으로 교체 예정이며, 표기되지 않은 항목은 임의로 적지 않고 상담 시 안내합니다.</p>
-    </div>
-  </div>
-</dialog>
-
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="data">[{"no": "SH-0001", "type": "office", "deal": "월세", "status": "public", "gu": "강남", "dong": "논현동", "jibun": "84", "bldg": "송암빌딩", "from": 7, "to": 7, "total": null, "base": null, "unit": "", "whole": false, "part": false, "dep": 26284, "rent": 2103, "fee": 1156.5, "feeVat": "별도", "exc": 578.5, "sup": 868.8, "park": 5, "parkNote": "유료, 대당 월 15만 원", "move": "협의 가능", "near": "", "dir": "", "wc": null, "approved": "", "desc": "7층 전층 임대. 1층에 신한은행이 있습니다.", "feats": ["대표실", "8인 회의실", "교육장", "탕비실", "라운지", "오픈 오피스", "복사실"], "video": "https://youtube.com/shorts/PtQFkYZ71zU", "photos": [{"cap": "오픈 오피스", "src": "assets/sh0001-01-openoffice.jpg"}, {"cap": "라운지", "src": "assets/sh0001-02-lounge.jpg"}, {"cap": "8인 회의실", "src": "assets/sh0001-03-meeting.jpg"}, {"cap": "대표실 겸 접견실", "src": "assets/sh0001-04-ceo.jpg"}, {"cap": "교육장", "src": "assets/sh0001-05-training.jpg"}, {"cap": "탕비실", "src": "assets/sh0001-06-pantry.jpg"}, {"cap": "1층 로비", "src": "assets/sh0001-07-lobby.jpg"}]}]</script>
 <script>
-(function(){
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
-  var empty = document.getElementById('empty');
-  var emptyTitle = document.getElementById('emptyTitle');
-  var emptyDesc = document.getElementById('emptyDesc');
-  var emptyJump = document.getElementById('emptyJump');
-  var countEl = document.getElementById('count');
-  var input = document.getElementById('q');
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var typeBtns = Array.prototype.slice.call(document.querySelectorAll('.typebar button'));
-  var eyebrow = document.getElementById('heroEyebrow');
-  var heroTitle = document.getElementById('heroTitle');
-  var heroLead = document.getElementById('heroLead');
-  var listTitle = document.getElementById('listTitle');
-  var shareUrl = document.getElementById('shareUrl');
-  var copyBtn = document.getElementById('copyLink');
-
-  var INFO = {
-    all:{
-      label:'전체', docTitle:'신화공인중개사사무소 · 강남 통임대 매물 | 빌딩각',
-      eyebrow:'강남 논현동 · 역삼동 통임대',
-      title:'강남 업무용 빌딩<br><em>통임대 매물</em> 한눈에',
-      lead:'현장에서 확인한 조건 그대로 정리했습니다. 보증금·월세·면적·주차까지 비교하고 바로 상담하세요.'
-    },
-    office:{
-      label:'사무실', docTitle:'신화공인중개사사무소 · 강남 사무실 임대 매물 | 빌딩각',
-      eyebrow:'강남 사무실 · 전층 통임대',
-      title:'강남 사무실<br><em>임대 매물</em> 한눈에',
-      lead:'전층 통임대부터 층별 임대까지, 현장에서 확인한 조건 그대로 정리했습니다. 면적·주차까지 비교하고 바로 상담하세요.'
-    },
-    retail:{
-      label:'상가', docTitle:'신화공인중개사사무소 · 강남 상가 임대 매물 | 빌딩각',
-      eyebrow:'강남 상가 · 점포 임대',
-      title:'강남 상가<br><em>임대 매물</em> 한눈에',
-      lead:'1층 점포부터 코너 상가까지, 위치·면적·권리금 조건을 한눈에 비교하고 바로 상담하세요.'
-    },
-    luxury:{
-      label:'고급주택', docTitle:'신화공인중개사사무소 · 강남 고급주택 매물 | 빌딩각',
-      eyebrow:'강남 고급주택 · 고급빌라',
-      title:'강남 고급주택<br><em>매물</em> 한눈에',
-      lead:'보안·주차·전용면적까지 확인한 강남 고급주택 매물을 정리해 드립니다.'
-    },
-    building:{
-      label:'꼬마빌딩', docTitle:'신화공인중개사사무소 · 강남 꼬마빌딩 매물 | 빌딩각',
-      eyebrow:'강남 꼬마빌딩 · 단독 사옥',
-      title:'강남 꼬마빌딩<br><em>통임대·매매</em> 한눈에',
-      lead:'단독 사옥 통임대와 꼬마빌딩 매물을 조건·수익률 중심으로 비교하세요.'
-    }
-  };
-
-  /* 유형 링크 별칭: 영문·한글 모두 인식 */
-  var ALIAS = {
-    office:'office', '사무실':'office',
-    retail:'retail', '상가':'retail', store:'retail',
-    luxury:'luxury', '고급주택':'luxury', house:'luxury',
-    building:'building', '꼬마빌딩':'building', smallbuilding:'building',
-    all:'all', '전체':'all'
-  };
-
-  /* 지역 링크 별칭: 영문 주소·한글 구 이름 모두 인식 */
-  var REGION_SLUG = {'강남':'gangnam','서초':'seocho','송파':'songpa','용산':'yongsan','성동':'seongdong'};
-  var SLUG_REGION = {
-    gangnam:'강남', seocho:'서초', songpa:'송파', yongsan:'용산', seongdong:'성동',
-    '강남':'강남','서초':'서초','송파':'송파','용산':'용산','성동':'성동',
-    '강남구':'강남','서초구':'서초','송파구':'송파','용산구':'용산','성동구':'성동'
-  };
-
-  var filter = 'all';
-  var type = 'all';
-
-  function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
-
-  function typeFromURL(){
-    try{
-      var raw = new URLSearchParams(location.search).get('type');
-      var k = norm(raw);
-      if(k && ALIAS[k]) return ALIAS[k];
-    }catch(e){}
-    return 'all';
-  }
-
-  function regionFromURL(){
-    try{
-      var raw = norm(new URLSearchParams(location.search).get('region'));
-      if(raw && SLUG_REGION[raw]) return SLUG_REGION[raw];
-    }catch(e){}
-    return 'all';
-  }
-
-  function typesOf(card){ return (card.getAttribute('data-type')||'').split(/\s+/); }
-  function regionsOf(card){ return (card.getAttribute('data-region')||'').split(/\s+/).filter(Boolean); }
-
-  /* 지역별 등록 매물 수 (비어 있는 지역 안내에 사용) */
-  var regionCount = {};
-  cards.forEach(function(card){
-    regionsOf(card).forEach(function(r){ regionCount[r] = (regionCount[r] || 0) + 1; });
-  });
-
-  function apply(){
-    var q = norm(input.value);
-    var shown = 0;
-    var hasType = false;
-    cards.forEach(function(card){
-      var key = norm(card.getAttribute('data-key') + ' ' + card.textContent);
-      var okType = type === 'all' || typesOf(card).indexOf(type) !== -1;
-      if(okType) hasType = true;
-      var okQ = !q || key.indexOf(q) !== -1;
-      var okF = filter === 'all' || regionsOf(card).indexOf(filter) !== -1;
-      var show = okType && okQ && okF;
-      card.hidden = !show;
-      if(show) shown++;
-    });
-    countEl.textContent = shown;
-    empty.hidden = shown !== 0;
-    emptyJump.hidden = true;
-    if(shown === 0){
-      var pending = filter !== 'all' && !regionCount[filter];
-      if(pending){
-        /* 아직 매물이 없는 지역: 빈 화면 대신 준비 중 안내 + 상담 접수 */
-        emptyTitle.textContent = filter + ' 지역 매물이 준비 중입니다';
-        emptyDesc.textContent = '조건(예산·평수·용도)을 남겨 주시면 ' + filter + ' 지역 매물이 나오는 대로 바로 찾아 드립니다.'
-          + (regionCount['강남'] ? ' 지금은 강남 지역 매물 ' + regionCount['강남'] + '건이 등록되어 있습니다.' : '');
-        emptyJump.hidden = false;
-      } else if(!hasType){
-        emptyTitle.textContent = '현재 등록된 ' + INFO[type].label + ' 매물이 준비 중입니다';
-        emptyDesc.textContent = '원하시는 조건(지역·평수·예산)을 남겨 주시면 비공개 매물까지 포함해 바로 찾아 드립니다.';
-      } else {
-        emptyTitle.textContent = '해당 조건의 매물이 없습니다';
-        emptyDesc.textContent = '다른 지역이나 매물번호로 검색해 보시고, 원하시는 조건을 알려주시면 맞춰 찾아 드립니다.';
-      }
-    }
-  }
-
-  function baseURL(){
-    var path = location.pathname.replace(/index\.html$/,'');
-    var base = location.origin + path;
-    if(base.charAt(base.length - 1) !== '/') base += '/';
-    return base;
-  }
-  /* 유형 + 지역을 함께 담는 링크 (예: ?type=office&region=gangnam) */
-  function queryString(t, r){
-    var qs = [];
-    if(t && t !== 'all') qs.push('type=' + t);
-    if(r && r !== 'all') qs.push('region=' + (REGION_SLUG[r] || encodeURIComponent(r)));
-    return qs.length ? '?' + qs.join('&') : '';
-  }
-  function fullURL(t, r){ return baseURL() + queryString(t, r); }
-  function shortURL(t, r){
-    var path = location.pathname.replace(/index\.html$/,'').replace(/^\//,'');
-    return path + queryString(t, r);
-  }
-
-  function syncURL(){
-    shareUrl.textContent = shortURL(type, filter);
-    copyBtn.classList.remove('done');
-    copyBtn.textContent = '링크 복사';
-    if(history.replaceState) history.replaceState(null, '', fullURL(type, filter) + location.hash);
-  }
-
-  function setType(t, updateUrl){
-    type = INFO[t] ? t : 'all';
-    var info = INFO[type];
-    eyebrow.textContent = info.eyebrow;
-    heroTitle.innerHTML = info.title;
-    heroLead.textContent = info.lead;
-    document.title = info.docTitle;
-    listTitle.textContent = type === 'all' ? '등록 매물' : info.label + ' 매물';
-    typeBtns.forEach(function(b){
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === type));
-    });
-    shareUrl.textContent = shortURL(type, filter);
-    copyBtn.classList.remove('done');
-    copyBtn.textContent = '링크 복사';
-    if(updateUrl && history.replaceState){
-      history.replaceState(null, '', fullURL(type, filter) + location.hash);
-    }
-    apply();
-  }
-
-  input.addEventListener('input', apply);
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      filter = chip.getAttribute('data-filter');
-      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
-      syncURL();
-      apply();
-    });
-  });
-
-  /* 준비 중 지역 안내에서 현재 등록된 강남 매물로 바로 이동 */
-  emptyJump.addEventListener('click', function(){
-    var gangnam = null;
-    chips.forEach(function(c){ if(c.getAttribute('data-filter') === '강남') gangnam = c; });
-    if(gangnam) gangnam.click();
-    var top = document.getElementById('listings').getBoundingClientRect().top + window.pageYOffset - 64;
-    window.scrollTo({top: top < 0 ? 0 : top, behavior: 'smooth'});
-  });
-  typeBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      setType(btn.getAttribute('data-type'), true);
-    });
-  });
-
-  copyBtn.addEventListener('click', function(){
-    var url = fullURL(type, filter);
-    function done(){
-      copyBtn.textContent = '복사됨';
-      copyBtn.classList.add('done');
-      clearTimeout(copyBtn._timer);
-      copyBtn._timer = setTimeout(function(){
-        copyBtn.textContent = '링크 복사';
-        copyBtn.classList.remove('done');
-      }, 1800);
-    }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = url;
-      ta.setAttribute('readonly','');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try{ document.execCommand('copy'); done(); }catch(e){}
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(done, fallback);
-    } else {
-      fallback();
-    }
-  });
-
-  document.addEventListener('click', function(e){
-    var open = e.target.closest('[data-open]');
-    if(open){
-      var id = open.getAttribute('data-open');
-      var dlg = document.getElementById('modal-' + id);
-      if(!dlg) return;
-      var gal = dlg.querySelector('.gallery');
-      if(gal) gal.scrollLeft = 0;
-      dlg.showModal();
-      document.body.style.overflow = 'hidden';
-      return;
-    }
-    var close = e.target.closest('[data-close]');
-    if(close){
-      var d = close.closest('dialog');
-      if(d) d.close();
-    }
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('dialog.modal'), function(d){
-    d.addEventListener('close', function(){ document.body.style.overflow = ''; });
-    d.addEventListener('click', function(e){
-      if(e.target === d) d.close();
-    });
-  });
-
-  /* 유형 링크(?type=office)·지역 링크(?region=gangnam)로 들어오면 해당 탭·지역 자동 선택 */
-  filter = regionFromURL();
-  chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === filter)); });
-  setType(typeFromURL(), false);
-})();
-</script>
-</body>
-</html>
+const PAGE0=document.getElementById('page').innerHTML;
+const SITE='https://2191lsh-gif.github.io/sinhwa-listings/';
+const TYPES=[['office','사무실'],['luxury','고급주택'],['building','꼬마빌딩'],['retail','상가']];
+const GUS=['강남','서초','송파','용산','성동'];
+const S={list:JSON.parse(document.getElementById('data').textContent),owner:false,guest:false,loading:false,type:'all',gu:'all'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const won=m=>{const e=Math.floor(m/1e4),r=m%1e4;return[e&&e+'억',r&&r.toLocaleString('ko-KR')+'만'].filter(Boolean).join(' ')||'0'};
+const area=m=>m?`${(+m).toLocaleString('ko-KR',{maximumFractionDigits:1})}㎡ (${(m/3.305785).toFixed(1)}평)`:'';
+const fl=n=>n<0?`지하${-n}층`:`${n}층`;
+const floors=x=>x.from==null?'':(x.from===x.to?fl(x.from):`${fl(x.from)}~${x.from<0&&x.to>0?'지상':''}${fl(x.to)}`)+(x.unit?` ${x.unit}`:'')+(x.whole?' 전체':'');
+const place=x=>[x.dong,x.jibun,x.bldg].filter(Boolean).join(' ');
+const tname=t=>(TYPES.find(a=>a[0]===t)||[,'종류 확인 중'])[1];
+const feeT=x=>x.fee==null?'':x.fee===0?'없음':won(x.fee)+' 원'+(x.feeVat?` (VAT ${x.feeVat})`:'');
+const photo=p=>p.id?'/_blob/'+encodeURIComponent(p.id):p.src;
+const blank=v=>v==null||v==='';
+// 인터넷 매물 광고 필수 항목
+const missing=x=>[['지번',x.jibun],['금액',x.rent],['면적',x.exc],['종류',x.type],['총 층수',x.total],['입주일',x.move],['화장실 수',x.wc],['사용승인일',/^\d{4}-\d\d-\d\d$/.test(x.approved||'')?1:''],['주차',x.park],['관리비',x.fee],['방향',x.dir]].filter(a=>blank(a[1])).map(a=>a[0]);
+const seed=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+// 건물 그림: 임대 층에만 불이 켜진다
+function draw(x,fit,street){
+ const top=Math.max(x.total||0,x.to||1,1),base=Math.max(x.base||0,-(x.from||0),0),h=seed(x.no+place(x)),fh=fit?Math.min(26,190/(top+base)):Math.min(24,180/top),W=120,bw=[88,96,80][h%3],x0=(W-bw)/2,n=[4,5,3][h%3],roof=[20,9,14][(h>>>3)%3],tone=['#cdbfaa','#b9ad9b','#a99b86','#d6cbb9'][(h>>>5)%4],H=roof+fh*top,U=street?24:base*fh;
+ let g=(street?`<path d="M0 ${H}h${W}v25H0z" fill="#0b1420"/>`:'')+((h>>>3)%3===0?`<path d="M${x0} 0L${x0+bw} ${roof}V${H}H${x0}z" fill="${tone}"/>`:`<path d="M${x0+bw*.6} 0h${bw*.22}v${roof}H${x0+bw*.6}z" fill="#7d8f90"/><path d="M${x0} ${roof-3}h${bw}V${H}H${x0}z" fill="${tone}"/>`);
+ g+=`<path d="M${x0+bw*.82} ${roof}h${bw*.18}V${H}h${-bw*.18}z" fill="#141d29" opacity=".16"/>`;
+ if(base)g+=`<path d="M${x0} ${H}h${bw}v${street?22:U}H${x0}z" fill="#263242"/>`;
+ const cw=bw/n;
+ for(let f=-base;f<=top;f++){if(!f)continue;const y=f>0?H-f*fh:H+(-f-1)*(street?22/base:fh),on=x.from!=null&&f>=x.from&&f<=x.to;
+  for(let i=0;i<n;i++){const lit=on&&(!x.part||i<Math.ceil(n/2));g+=`<rect x="${(x0+i*cw+2.5).toFixed(1)}" y="${(y+fh*.2).toFixed(1)}" width="${(cw-5).toFixed(1)}" height="${((street&&f<0?22/base:fh)*(f===1?.8:.6)).toFixed(1)}" fill="${lit?'#f4c24a':f<0?'#1c2735':'#2b3848'}"/>`}}
+ g+=`<path d="M0 ${H}h${W}" stroke="#0b1420" stroke-width="2"/>`;
+ return`<svg viewBox="0 0 ${W} ${(H+U+1).toFixed(1)}" role="img" aria-label="${esc(place(x)+' '+floors(x))}">${g}</svg>`}
+{let a='',r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(const[c,m]of[['#3f7077',190],['#23505a',130]])for(let X=-10;X<1600;){const w=40+rnd()*70,h=m*(.4+rnd()*.6);a+=`<path d="M${X|0} ${210-h|0}h${w|0}v${h|0}h-${w|0}z" fill="${c}"/>`;X+=w+rnd()*14}$('far').innerHTML=a}
+const pool=()=>S.list.filter(x=>S.owner&&!S.guest?x.status!=='done':x.status==='public');
+function found(skip){const q=$('q').value.replace(/\s/g,'').toLowerCase(),r=+$('frent').value,a=+$('farea').value;
+ let l=pool().filter(x=>(skip==='type'||S.type==='all'||x.type===S.type)&&(S.gu==='all'||x.gu===S.gu)&&(!r||x.rent<=r)&&(!a||x.exc>=a)&&(!q||[x.no,x.gu+'구',place(x),floors(x),tname(x.type),(x.feats||[]).join('')].join('').replace(/\s/g,'').toLowerCase().includes(q)));
+ const s=$('sort').value;return l.sort((m,n)=>s==='low'?m.rent-n.rent:s==='big'?(n.exc||0)-(m.exc||0):n.no>m.no?1:-1)}
+function fitGround(){const b=$('street').firstElementChild;if(b)0}
+addEventListener('resize',fitGround);
+const hid=x=>S.owner&&!S.guest&&x.status!=='public';
+function render(){
+ const l=found(),all=found('type');
+ $('tabs').innerHTML=[['all','전체'],...TYPES].map(([k,n])=>`<button data-t="${k}" aria-pressed="${S.type===k}">${n}<span>${k==='all'?all.length:all.filter(x=>x.type===k).length}</span></button>`).join('');
+ $('gus').innerHTML=['all',...GUS].map(g=>`<button data-g="${g}" aria-pressed="${S.gu===g}">${g==='all'?'전 지역':g}</button>`).join('');
+ $('street').innerHTML=l.slice(0,14).map(x=>`<button data-no="${esc(x.no)}">${draw(x,0,1)}<span><b>${esc(x.dong)}</b>${esc(x.whole?'건물 전체':floors(x))}<br>${won(x.dep)} / ${won(x.rent)}</span></button>`).join('');
+ fitGround();$('count').textContent=S.loading?'매물을 불러오는 중입니다':`${S.type==='all'?'':tname(S.type)+' '}매물 ${l.length}건`;
+ $('cards').innerHTML=l.map(x=>`<button class="card" data-no="${esc(x.no)}"><span class="pic">${x.photos?.length?`<img loading="lazy" src="${esc(photo(x.photos[0]))}" alt="${esc(x.photos[0].cap||place(x))}">`:draw(x,1)}<span class="tag">${esc(tname(x.type))}</span>${hid(x)?'<span class="tag hid">공개 전</span>':''}</span><h3>${esc(place(x))} ${esc(floors(x))}</h3><span class="price num">${won(x.dep)} / ${won(x.rent)} <small>보증금 / 월세</small></span><span class="facts num">전용 ${area(x.exc)||'확인 중'}<br>${[x.total&&`총 ${x.total}층`,x.park!=null&&`주차 ${x.park}대`,x.fee!=null&&`관리비 ${x.fee?won(x.fee):'없음'}`].filter(Boolean).join(' · ')}</span></button>`).join('')||(S.loading?'':`<div class="empty"><h3>조건에 맞는 매물이 지금은 없습니다</h3><p class="mut">원하시는 조건을 남겨 주시면 새로 찾아 연락드립니다.</p><a class="btn on" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담 남기기</a></div>`)}
+function open(no){const x=pool().find(a=>a.no===no);if(!x)return;const d=$('detail'),W='<span class="mut">확인 중</span>';
+ const sp=[['매물번호',x.no],['거래',x.deal||'월세'],['종류',x.type&&tname(x.type)],['해당 층',floors(x)],['총 층수',x.total&&`지상 ${x.total}층${x.base?` / 지하 ${x.base}층`:''}`],['전용면적',area(x.exc)],['공급면적',area(x.sup)],['관리비',feeT(x)],['주차',x.park!=null?`${x.park}대${x.parkNote?` (${x.parkNote})`:''}`:''],['입주',x.move],['방향',x.dir],['화장실',blank(x.wc)?'':x.wc+'개'],['사용승인',x.approved?.length===4?x.approved+'년':x.approved]];
+ d.innerHTML=`<div class="bar"><b>${esc(x.no)}</b><button class="btn" data-x>닫기</button></div><div class="gal" tabindex="0" aria-label="사진">${(x.photos||[]).map((p,i,a)=>`<figure><img loading="lazy" src="${esc(photo(p))}" alt="${esc(p.cap||'매물 사진')}"><figcaption>${esc(p.cap||'')} ${i+1}/${a.length}</figcaption></figure>`).join('')||`<figure class="draw">${draw(x,1)}<figcaption>불 켜진 곳이 임대 층입니다 (그림)</figcaption></figure>`}</div>
+ <div class="body"><h2>${esc(place(x))} ${esc(floors(x))}</h2><p class="mut">서울 ${esc(x.gu||'')}구 ${esc(x.dong)} ${esc(x.jibun)}${x.near?' · '+esc(x.near):''}</p><div class="three num"><div>보증금<b>${won(x.dep)} 원</b></div><div>월세<b>${won(x.rent)} 원</b></div><div>관리비<b>${x.fee==null?'확인 중':x.fee?won(x.fee)+' 원':'없음'}</b></div></div>${x.desc?`<p style="margin-bottom:14px">${esc(x.desc)}</p>`:''}
+ <dl class="spec num">${sp.map(([k,v])=>`<div><dt>${k}</dt><dd>${blank(v)?W:esc(v)}</dd></div>`).join('')}${x.feats?.length?`<div><dt>특징</dt><dd>${esc(x.feats.join(', '))}</dd></div>`:''}</dl>
+ <div class="call"><a class="btn on" href="tel:0234445666">전화</a><a class="btn" href="https://open.kakao.com/o/sEqbsjZi">카카오톡</a><a class="btn" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a><button class="btn" data-copy="ask">문의글 복사</button><button class="btn" data-copy="link">링크 복사</button>${/^https:\/\//.test(x.video||'')?`<a class="btn" href="${esc(x.video)}">영상 보기</a>`:''}</div>
+ <p class="mut" style="font-size:14px;margin-top:18px">신화공인중개사사무소 · 대표 공인중개사 박정주 · 등록번호 9250-11632 · 서울 강남구 강남대로118길 70, 101호 · 02-3444-5666</p></div>`;
+ d.dataset.no=no;if(!d.open)d.showModal();d.scrollTop=0}
+let tt;function toast(m,undo){clearTimeout(tt);const t=$('toast');t.textContent=m+' ';if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
+async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('복사하지 못했습니다. 화면의 글을 길게 눌러 복사해 주세요.')}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.type=b.dataset.t;try{location.hash=S.type}catch{}render()}};
+$('gus').onclick=e=>{const b=e.target.closest('button');if(b){S.gu=b.dataset.g;render()}};
+for(const i of['q','frent','farea','sort'])$(i).oninput=render;
+for(const i of['street','cards'])$(i).onclick=e=>{const b=e.target.closest('[data-no]');if(b)open(b.dataset.no)};
+$('detail').onclick=e=>{const d=$('detail'),x=S.list.find(a=>a.no===d.dataset.no),c=e.target.dataset.copy;if(e.target===d||'x'in e.target.dataset)d.close();if(c)copy(c==='link'?SITE+'#'+x.no:`[${x.no}] ${place(x)} ${floors(x)} 매물 문의드립니다. (보증금 ${won(x.dep)} / 월세 ${won(x.rent)})`,c==='link'?'링크를 복사했습니다.':'문의글을 복사했습니다.')};
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))||new URLSearchParams(location.search).get('type')||''}catch{}try{const r=(new URLSearchParams(location.search).get('region')||'').trim().toLowerCase().replace(/구$/,''),k={gangnam:'강남',seocho:'서초',songpa:'송파',yongsan:'용산',seongdong:'성동'}[r]||r;if(GUS.includes(k)&&!S.gu0){S.gu=k;S.gu0=1}}catch{}const t=TYPES.find(a=>a[0]===h||a[1]===h);if(t||h==='all')S.type=t?t[0]:'all';render();if(/^SH-\d+$/.test(h))open(h)}
+document.querySelector('[data-go]').onclick=e=>{e.preventDefault();document.querySelector('.find').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+addEventListener('hashchange',route);route();
+</script></body></html>
