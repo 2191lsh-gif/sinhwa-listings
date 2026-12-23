@@ -37,7 +37,8 @@ dialog{width:min(760px,100%);max-width:100%;max-height:94dvh;border:0;border-rad
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px solid var(--ink)}
 .tabs button{border:0;background:none;min-height:56px;padding:6px 2px;font-weight:600;cursor:pointer;font-size:clamp(14px,3.8vw,18px);white-space:nowrap}.tabs button span{font-weight:400;color:var(--mut);font-size:13px;margin-left:4px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tabs button[aria-pressed=true] span{color:inherit}
-.gus{display:flex;flex-wrap:wrap;gap:6px;margin-block:14px}.gus button{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:4px 16px;cursor:pointer;font-weight:500}.gus button[aria-pressed=true]{background:var(--act);color:var(--acti);border-color:var(--act)}
+.gus{display:flex;flex-wrap:wrap;gap:6px;margin-block:14px}.gus button{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:4px 16px;cursor:pointer;font-weight:500}.gus button[aria-pressed=true]{background:var(--act);color:var(--acti);border-color:var(--act)}.dongs{margin-top:-6px}.dongs button{min-height:40px;padding:3px 13px;font-size:15px}.dongs button span{color:var(--mut);font-size:13px;margin-left:3px}.dongs button[aria-pressed=true] span{color:inherit}.dongs button:disabled{opacity:.38;cursor:default}
+.loc{margin-top:20px;padding:16px;background:var(--soft);border-radius:2px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.loc b{display:block;font-size:17px}.loc span{color:var(--mut);font-size:14px}
 .opts{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:8px}@media(max-width:720px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts input{grid-column:1/-1}.opts select{padding-inline:6px;font-size:16px}}
 @media(max-width:520px){.tabs button span{display:block;margin:0;line-height:1}}
 /* 목록 */
@@ -93,7 +94,7 @@ h1,.list h2,.card h3,.body h2,.ask h2,.empty h3{font-family:"Noto Serif KR","Not
 </section>
 <section class="find"><div class="w">
  <div class="tabs" id="tabs" role="group" aria-label="매물 종류"></div>
- <div class="gus" id="gus" role="group" aria-label="지역"></div>
+ <div class="gus" id="gus" role="group" aria-label="지역"></div><div class="gus dongs" id="dongs" role="group" aria-label="동" hidden></div>
  <div class="opts"><input id="q" type="search" placeholder="동·지번·건물명·매물번호" aria-label="매물 검색">
  <select id="frent" aria-label="월세"><option value="">월세 전체</option><option value="-300">300만 이하</option><option value="300-500">300만~500만</option><option value="500-1000">500만~1,000만</option><option value="1000-2000">1,000만~2,000만</option><option value="2000-">2,000만 초과</option></select>
  <select id="farea" aria-label="전용면적"><option value="">면적 전체</option><option value="-30">30평 이하</option><option value="30-50">30평~50평</option><option value="50-100">50평~100평</option><option value="100-">100평 초과</option></select>
@@ -115,7 +116,7 @@ const PAGE0=document.getElementById('page').innerHTML;
 const SITE='https://2191lsh-gif.github.io/sinhwa-listings/';
 const TYPES=[['office','사무실'],['luxury','고급주택'],['building','꼬마빌딩'],['retail','상가']];
 const GUS=['강남','서초','송파','용산','성동'];
-const S={list:JSON.parse(document.getElementById('data').textContent),owner:false,guest:false,loading:false,type:'all',gu:'all'};
+const S={list:JSON.parse(document.getElementById('data').textContent),owner:false,guest:false,loading:false,type:'all',gu:'all',dong:'all'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const won=m=>{const e=Math.floor(m/1e4),r=m%1e4;return[e&&e+'억',r&&r.toLocaleString('ko-KR')+'만'].filter(Boolean).join(' ')||'0'};
@@ -144,9 +145,12 @@ function draw(x,fit,street){
  return`<svg viewBox="0 0 ${W} ${(H+U+1).toFixed(1)}" role="img" aria-label="${esc(place(x)+' '+floors(x))}">${g}</svg>`}
 {let a='',r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(const[c,m]of[['#3f7077',190],['#23505a',130]])for(let X=-10;X<1600;){const w=40+rnd()*70,h=m*(.4+rnd()*.6);a+=`<path d="M${X|0} ${210-h|0}h${w|0}v${h|0}h-${w|0}z" fill="${c}"/>`;X+=w+rnd()*14}$('far').innerHTML=a}
 const pool=()=>S.list.filter(x=>S.owner&&!S.guest?x.status!=='done':x.status==='public');
+const DONGS={강남:'논현 역삼 삼성 청담 신사 압구정 대치 도곡 개포 일원 수서 세곡 자곡 율현',서초:'서초 반포 잠원 방배 양재 우면 내곡 원지 염곡 신원',송파:'잠실 신천 송파 석촌 삼전 가락 문정 장지 방이 오금 풍납 거여 마천',용산:'한남 이태원 동빙고 서빙고 보광 이촌 한강로 용산 후암 원효로 효창 청파 갈월 남영',성동:'성수 옥수 금호 행당 응봉 왕십리 마장 사근 용답 송정'};
+const dOk=(x,d)=>d==='all'||(x.dong||'').startsWith(d);
+const mapQ=x=>'서울 '+(x.gu?x.gu+'구 ':'')+(x.dong||'')+' '+(x.jibun||(x.near?x.near.replace(/\s*\d+번?\s*출구.*$/,''):''));
 const inR=(v,s)=>{if(!s)return true;if(v==null||v==='')return false;const[a,b]=s.split('-');return +v>(+a||0)&&(!b||+v<=+b)};
-function found(skip,ov={}){const q=$('q').value.replace(/\s/g,'').toLowerCase(),r=ov.r??$('frent').value,a=ov.a??$('farea').value;
- let l=pool().filter(x=>(skip==='type'||S.type==='all'||x.type===S.type)&&(S.gu==='all'||x.gu===S.gu)&&inR(x.rent,r)&&inR(x.exc==null?null:x.exc/3.305785,a)&&(!q||[x.no,x.gu+'구',place(x),floors(x),tname(x.type),(x.feats||[]).join('')].join('').replace(/\s/g,'').toLowerCase().includes(q)));
+function found(skip,ov={}){const dd=ov.d??S.dong;const q=$('q').value.replace(/\s/g,'').toLowerCase(),r=ov.r??$('frent').value,a=ov.a??$('farea').value;
+ let l=pool().filter(x=>(skip==='type'||S.type==='all'||x.type===S.type)&&(S.gu==='all'||x.gu===S.gu)&&dOk(x,dd)&&inR(x.rent,r)&&inR(x.exc==null?null:x.exc/3.305785,a)&&(!q||[x.no,x.gu+'구',place(x),floors(x),tname(x.type),(x.feats||[]).join('')].join('').replace(/\s/g,'').toLowerCase().includes(q)));
  const s=$('sort').value;return l.sort((m,n)=>s==='low'?(m.rent??1e9)-(n.rent??1e9):s==='big'?(n.exc||0)-(m.exc||0):n.no>m.no?1:-1)}
 function fitGround(){const b=$('street').firstElementChild;if(b)0}
 addEventListener('resize',fitGround);
@@ -157,8 +161,9 @@ function render(){
  for(const[id,k]of[['frent','r'],['farea','a']])for(const o of $(id).options){o.dataset.l??=o.textContent;o.textContent=o.value?`${o.dataset.l} (${found(null,{[k]:o.value}).length})`:o.dataset.l}
  $('tabs').innerHTML=[['all','전체'],...TYPES].map(([k,n])=>`<button data-t="${k}" aria-pressed="${S.type===k}">${n}<span>${k==='all'?all.length:all.filter(x=>x.type===k).length}</span></button>`).join('');
  $('gus').innerHTML=['all',...GUS].map(g=>`<button data-g="${g}" aria-pressed="${S.gu===g}">${g==='all'?'전 지역':g}</button>`).join('');
+ {const ds=S.gu==='all'?[]:DONGS[S.gu].split(' ').filter(d=>pool().some(x=>!dn(x)&&x.gu===S.gu&&dOk(x,d)));$('dongs').hidden=!ds.length;$('dongs').innerHTML=ds.length?`<button data-d="all" aria-pressed="${S.dong==='all'}">${S.gu} 전체<span>${found(null,{d:'all'}).length}</span></button>`+ds.map(d=>{const n=found(null,{d}).length;return`<button data-d="${d}" aria-pressed="${S.dong===d}" ${n?'':'disabled'}>${d}${/동$|로$/.test(d)?'':'동'}<span>${n}</span></button>`}).join(''):''}
  $('street').innerHTML=l.slice(0,14).map(x=>`<button data-no="${esc(x.no)}">${draw(x,0,1)}<span><b>${esc(x.dong)}</b>${esc(x.whole?'건물 전체':floors(x))}<br>${sale(x)?'매매 '+won(x.price):won(x.dep)+' / '+won(x.rent)}</span></button>`).join('');
- const dl=S.list.filter(x=>dn(x)&&(S.type==='all'||x.type===S.type)&&(S.gu==='all'||x.gu===S.gu)).sort((m,n)=>(n.doneAt||'')>(m.doneAt||'')?1:-1);
+ const dl=S.list.filter(x=>dn(x)&&(S.type==='all'||x.type===S.type)&&(S.gu==='all'||x.gu===S.gu)&&dOk(x,S.dong)).sort((m,n)=>(n.doneAt||'')>(m.doneAt||'')?1:-1);
  $('done').hidden=!dl.length;$('donecards').innerHTML=dl.map(x=>`<div class="dcard"><span class="pic">${x.photos?.length?`<img loading="lazy" src="${esc(photo(x.photos[0]))}" alt="">`:draw(x,1)}<span class="sold"><b>거래완료</b></span></span><h3>${esc(x.dong)} ${esc(x.bldg||'')} ${esc(floors(x))}</h3><p>${esc(tname(x.type))}${x.exc?` · 전용 ${(x.exc/3.305785).toFixed(0)}평`:''}${x.doneAt?` · ${esc(String(x.doneAt).replace('-','.'))} 계약`:''}</p></div>`).join('');
  fitGround();$('count').textContent=S.loading?'매물을 불러오는 중입니다':`${S.type==='all'?'':tname(S.type)+' '}매물 ${l.length}건`;
  $('cards').innerHTML=l.map(x=>`<button class="card" data-no="${esc(x.no)}"><span class="pic">${x.photos?.length?`<img loading="lazy" src="${esc(photo(x.photos[0]))}" alt="${esc(x.photos[0].cap||place(x))}">`:draw(x,1)}<span class="tag">${esc(tname(x.type))}</span>${hid(x)?'<span class="tag hid">공개 전</span>':''}</span><h3>${esc(place(x))} ${esc(floors(x))}</h3><span class="price num">${sale(x)?`${won(x.price)} <small>매매가</small>`:`${won(x.dep)} / ${won(x.rent)} <small>보증금 / 월세</small>`}</span><span class="facts num">${sale(x)?'연면적 '+(area(x.sup)||'확인 중'):'전용 '+(area(x.exc)||'확인 중')}<br>${[x.total&&`총 ${x.total}층`,x.park!=null&&`주차 ${x.park}대`,(x.fee!=null||x.feeIncl)&&`관리비 ${feeS(x)}`].filter(Boolean).join(' · ')}</span></button>`).join('')||(S.loading?'':`<div class="empty"><h3>조건에 맞는 매물이 지금은 없습니다</h3><p class="mut">원하시는 조건을 남겨 주시면 새로 찾아 연락드립니다.</p><a class="btn on" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담 남기기</a></div>`)}
@@ -166,14 +171,15 @@ function open(no){const x=pool().find(a=>a.no===no);if(!x)return;const d=$('deta
  const sp=[['매물번호',x.no],['거래',x.deal||'월세'],['종류',x.type&&tname(x.type)],['해당 층',floors(x)],['총 층수',x.total&&`지상 ${x.total}층${x.base?` / 지하 ${x.base}층`:''}`],['전용면적',area(x.exc)],[sale(x)?'연면적':'공급면적',area(x.sup)],...(x.land?[['대지면적',area(x.land)]]:[]),['관리비',feeT(x)],['주차',x.park!=null?`${x.park}대${x.parkNote?` (${x.parkNote})`:''}`:''],['입주',x.move],['방향',x.dir],['화장실',blank(x.wc)?'':x.wc+'개'],['사용승인',x.approved?.length===4?x.approved+'년':x.approved]];
  d.innerHTML=`<div class="bar"><b>${esc(x.no)}</b><button class="btn" data-x>닫기</button></div><div class="gal" tabindex="0" aria-label="사진">${(x.photos||[]).map((p,i,a)=>`<figure><img loading="lazy" src="${esc(photo(p))}" alt="${esc(p.cap||'매물 사진')}"><figcaption>${esc(p.cap||'')} ${i+1}/${a.length}</figcaption></figure>`).join('')||`<figure class="draw">${draw(x,1)}<figcaption>불 켜진 곳이 임대 층입니다 (그림)</figcaption></figure>`}</div>
  <div class="body"><h2>${esc(place(x))} ${esc(floors(x))}</h2><p class="mut">서울 ${esc(x.gu||'')}구 ${esc(x.dong)} ${esc(x.jibun)}${x.near?' · '+esc(x.near):''}</p><div class="three num">${sale(x)?`<div>매매가<b>${won(x.price)} 원</b></div><div>대지<b>${x.land?(x.land/3.305785).toFixed(1)+'평':'확인 중'}</b></div><div>연면적<b>${x.sup?(x.sup/3.305785).toFixed(1)+'평':'확인 중'}</b></div>`:`<div>보증금<b>${won(x.dep)} 원</b></div><div>월세<b>${won(x.rent)} 원</b></div><div>관리비<b>${x.feeIncl?'월세에 포함':x.fee==null?'확인 중':x.fee?won(x.fee)+' 원':'없음'}</b></div>`}</div>${x.desc?`<p style="margin-bottom:14px">${esc(x.desc)}</p>`:''}
- <dl class="spec num">${sp.map(([k,v])=>`<div><dt>${k}</dt><dd>${blank(v)?W:esc(v)}</dd></div>`).join('')}${x.feats?.length?`<div><dt>특징</dt><dd>${esc(x.feats.join(', '))}</dd></div>`:''}</dl>
+ <dl class="spec num">${sp.map(([k,v])=>`<div><dt>${k}</dt><dd>${blank(v)?W:esc(v)}</dd></div>`).join('')}${x.feats?.length?`<div><dt>특징</dt><dd>${esc(x.feats.join(', '))}</dd></div>`:''}</dl>${x.dong?`<div class="loc"><div><b>위치</b><span>${esc(mapQ(x))}${x.near?' · '+esc(x.near):''}</span></div><a class="btn on" href="https://map.naver.com/p/search/${encodeURIComponent(mapQ(x))}" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>`:''}
  <div class="call"><a class="btn on" href="tel:0234445666">전화</a><a class="btn" href="https://open.kakao.com/o/sEqbsjZi">카카오톡</a><a class="btn" href="https://2191lsh-gif.github.io/sinhwa-consult/">30초 상담</a><button class="btn" data-copy="ask">문의글 복사</button><button class="btn" data-copy="link">링크 복사</button>${/^https:\/\//.test(x.video||'')?`<a class="btn" href="${esc(x.video)}">영상 보기</a>`:''}</div>
  <p class="mut" style="font-size:14px;margin-top:18px">신화공인중개사사무소 · 대표 공인중개사 박정주 · 등록번호 9250-11632 · 서울 강남구 강남대로118길 70, 101호 · 02-3444-5666</p></div>`;
  d.dataset.no=no;if(!d.open)d.showModal();d.scrollTop=0}
 let tt;function toast(m,undo){clearTimeout(tt);const t=$('toast');t.textContent=m+' ';if(undo){const b=document.createElement('button');b.textContent='되돌리기';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
 async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('복사하지 못했습니다. 화면의 글을 길게 눌러 복사해 주세요.')}}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.type=b.dataset.t;try{location.hash=S.type}catch{}render()}};
-$('gus').onclick=e=>{const b=e.target.closest('button');if(b){S.gu=b.dataset.g;render()}};
+$('gus').onclick=e=>{const b=e.target.closest('button');if(b){S.gu=b.dataset.g;S.dong='all';render()}};
+$('dongs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.dong=b.dataset.d;render()}};
 for(const i of['q','frent','farea','sort'])$(i).oninput=render;
 for(const i of['street','cards'])$(i).onclick=e=>{const b=e.target.closest('[data-no]');if(b)open(b.dataset.no)};
 $('detail').onclick=e=>{const d=$('detail'),x=S.list.find(a=>a.no===d.dataset.no),c=e.target.dataset.copy;if(e.target===d||'x'in e.target.dataset)d.close();if(c)copy(c==='link'?SITE+'#'+x.no:`[${x.no}] ${place(x)} ${floors(x)} 매물 문의드립니다. (${sale(x)?'매매 '+won(x.price):'보증금 '+won(x.dep)+' / 월세 '+won(x.rent)})`,c==='link'?'링크를 복사했습니다.':'문의글을 복사했습니다.')};
